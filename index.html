@@ -1,0 +1,1511 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Porsche Brasil | Executive Sales Intelligence</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Syne -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Syne"', 'sans-serif'],
+          },
+          colors: {
+            porsche: {
+              obsidian: '#0E0E12',
+              darkSurface: '#16161B',
+              darkBorder: '#27272F',
+              red: '#D5001C',
+              gold: '#B59F78',
+              canvas: '#F6F6F7',
+              surface: '#FFFFFF',
+              graphite: '#1D1D1F',
+              muted: '#6B6D72',
+              border: '#E5E5E7'
+            }
+          },
+          transitionTimingFunction: {
+            'porsche': 'cubic-bezier(0.22, 1, 0.36, 1)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-porsche: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.35s var(--ease-porsche), color 0.35s var(--ease-porsche);
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Custom Ultra-Clean Scrollbar */
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5C5CA;
+      border-radius: 4px;
+    }
+    .dark ::-webkit-scrollbar-thumb {
+      background: #34343E;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #D5001C;
+    }
+    /* Custom Select Chevron */
+    select.porsche-select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='13' height='13' viewBox='0 0 24 24' fill='none' stroke='%236B6D72' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 0.75rem center;
+      background-size: 13px;
+    }
+    .porsche-card {
+      border-radius: 4px;
+      transition: all 0.35s var(--ease-porsche);
+    }
+    .porsche-card:hover {
+      transform: translateY(-2px);
+    }
+    .fade-in {
+      animation: fadeIn 0.4s var(--ease-porsche) forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-white text-porsche-graphite dark:bg-porsche-obsidian dark:text-neutral-100 min-h-screen flex flex-col selection:bg-porsche-red selection:text-white">
+
+  <!-- OBSIDIAN HERO HEADER (PORSCHE BRASIL EDITORIAL SIGNATURE) -->
+  <header class="bg-porsche-obsidian text-white border-b border-neutral-800 relative">
+    <!-- Guards Red Precision Line -->
+    <div class="h-[3px] w-full bg-porsche-red"></div>
+
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-5 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+      <!-- Left: Status & Telemetry -->
+      <div class="flex items-center gap-3 self-start md:self-center">
+        <span class="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.22em] text-neutral-400">
+          <span class="w-1.5 h-1.5 rounded-full bg-porsche-red"></span>
+          Showroom Analytics
+        </span>
+        <span class="text-neutral-700">|</span>
+        <span id="header-badge-count" class="text-[11px] font-semibold tabular-nums text-neutral-300 bg-white/5 border border-white/10 px-2.5 py-0.5 rounded-[4px]">
+          100 Operações
+        </span>
+      </div>
+
+      <!-- Center: Iconic Porsche Wordmark & Sub-signature -->
+      <div class="flex flex-col items-center text-center">
+        <span class="font-display font-extrabold text-xl sm:text-2xl tracking-[0.44em] text-white uppercase select-none pl-[0.44em]">
+          PORSCHE
+        </span>
+        <span class="text-[10px] uppercase tracking-[0.26em] text-porsche-gold font-semibold mt-1">
+          Brasil · Executive Sales Intelligence
+        </span>
+      </div>
+
+      <!-- Right: Theme Switcher & CSV Export -->
+      <div class="flex items-center gap-2.5 self-end md:self-center">
+        <!-- Theme Toggle Button -->
+        <button id="btn-theme-toggle" type="button" title="Alternar entre Modo Editorial Claro e Showroom Noturno" class="inline-flex items-center gap-2 px-3 py-2 rounded-[4px] text-[11px] font-semibold uppercase tracking-[0.12em] bg-white/5 hover:bg-white/15 text-neutral-200 border border-white/15 transition-all">
+          <svg id="icon-moon" class="w-3.5 h-3.5 text-porsche-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg id="icon-sun" class="w-3.5 h-3.5 text-porsche-gold hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+          </svg>
+          <span id="theme-label" class="hidden sm:inline">Showroom Noturno</span>
+        </button>
+
+        <!-- Export CSV Button -->
+        <button id="btn-export-csv" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-[11px] font-semibold uppercase tracking-[0.12em] bg-porsche-red hover:bg-[#b50017] text-white transition-all">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          <span>Exportar CSV</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STICKY GLASSMORPHIC FILTER BAR -->
+  <section aria-label="Barra de Filtros Interativa" class="sticky top-0 z-30 bg-white/90 dark:bg-porsche-darkSurface/90 backdrop-blur-md border-b border-porsche-border dark:border-porsche-darkBorder transition-colors">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-3.5">
+      <div class="flex flex-col xl:flex-row xl:items-end justify-between gap-3.5">
+        
+        <!-- 5 Structured Filters Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 flex-1">
+          
+          <!-- 1. Modelos da Porsche -->
+          <div class="flex flex-col gap-1">
+            <label for="filter-model" class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400">
+              1 · Modelos da Porsche
+            </label>
+            <select id="filter-model" class="porsche-select w-full bg-porsche-canvas dark:bg-porsche-obsidian border border-porsche-border dark:border-porsche-darkBorder text-porsche-graphite dark:text-white text-xs font-medium rounded-[4px] px-3 py-2 pr-8 focus:outline-none focus:border-porsche-red transition-colors">
+              <option value="ALL">Todos os Modelos (100)</option>
+            </select>
+          </div>
+
+          <!-- 2. Modelo do Ano -->
+          <div class="flex flex-col gap-1">
+            <label for="filter-modelyear" class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400">
+              2 · Modelo do Ano
+            </label>
+            <select id="filter-modelyear" class="porsche-select w-full bg-porsche-canvas dark:bg-porsche-obsidian border border-porsche-border dark:border-porsche-darkBorder text-porsche-graphite dark:text-white text-xs font-medium rounded-[4px] px-3 py-2 pr-8 focus:outline-none focus:border-porsche-red transition-colors">
+              <option value="ALL">Todos os Anos-Modelo</option>
+            </select>
+          </div>
+
+          <!-- 3. Cidade -->
+          <div class="flex flex-col gap-1">
+            <label for="filter-city" class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400">
+              3 · Cidade / Centro
+            </label>
+            <select id="filter-city" class="porsche-select w-full bg-porsche-canvas dark:bg-porsche-obsidian border border-porsche-border dark:border-porsche-darkBorder text-porsche-graphite dark:text-white text-xs font-medium rounded-[4px] px-3 py-2 pr-8 focus:outline-none focus:border-porsche-red transition-colors">
+              <option value="ALL">Todos os Centros / Cidades</option>
+            </select>
+          </div>
+
+          <!-- 4. Método de Pagamento -->
+          <div class="flex flex-col gap-1">
+            <label for="filter-payment" class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400">
+              4 · Método de Pagamento
+            </label>
+            <select id="filter-payment" class="porsche-select w-full bg-porsche-canvas dark:bg-porsche-obsidian border border-porsche-border dark:border-porsche-darkBorder text-porsche-graphite dark:text-white text-xs font-medium rounded-[4px] px-3 py-2 pr-8 focus:outline-none focus:border-porsche-red transition-colors">
+              <option value="ALL">Todos os Métodos</option>
+            </select>
+          </div>
+
+          <!-- 5. Período da Venda (Ano) -->
+          <div class="flex flex-col gap-1">
+            <label for="filter-period" class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400 flex items-center justify-between">
+              <span>5 · Período da Venda</span>
+              <span class="text-[9px] text-porsche-red font-bold">Ano</span>
+            </label>
+            <select id="filter-period" class="porsche-select w-full bg-porsche-canvas dark:bg-porsche-obsidian border border-porsche-border dark:border-porsche-darkBorder text-porsche-graphite dark:text-white text-xs font-medium rounded-[4px] px-3 py-2 pr-8 focus:outline-none focus:border-porsche-red transition-colors">
+              <option value="ALL">Todos os Períodos</option>
+              <option value="2024">2024</option>
+              <option value="2025">2025</option>
+              <option value="2026">2026</option>
+              <option value="2027">2027</option>
+              <option value="INVALID">Data Não Informada</option>
+            </select>
+          </div>
+
+        </div>
+
+        <!-- Counter & Discrete Reset Action -->
+        <div class="flex items-center justify-between xl:justify-end gap-3 pt-1 xl:pt-0">
+          <span id="filter-counter-text" class="text-[11px] font-semibold tabular-nums text-porsche-muted dark:text-neutral-400 whitespace-nowrap">
+            100 de 100 registros
+          </span>
+          <button id="btn-reset-filters" type="button" class="px-3.5 py-2 rounded-[4px] text-[11px] font-semibold uppercase tracking-[0.14em] border border-porsche-graphite dark:border-neutral-600 text-porsche-graphite dark:text-neutral-200 hover:bg-porsche-graphite hover:text-white dark:hover:bg-white dark:hover:text-porsche-obsidian transition-colors whitespace-nowrap">
+            Limpar Filtros
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN EDITORIAL CANVAS -->
+  <main class="flex-1">
+    
+    <!-- BAND 1: KPI STRIP (4 HIGH-PRECISION MINIMALIST CARDS) -->
+    <section class="bg-porsche-canvas dark:bg-porsche-obsidian/60 border-b border-porsche-border dark:border-porsche-darkBorder py-8">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-6">
+        
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-[0.22em] text-porsche-red">
+              Performance Consolidada
+            </span>
+            <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-porsche-graphite dark:text-white mt-0.5">
+              Indicadores Executivos de Operações
+            </h1>
+          </div>
+          <p class="text-xs text-porsche-muted dark:text-neutral-400">
+            Valores expressos em Dólares Americanos (USD) · Atualização instantânea por filtro
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
+          
+          <!-- KPI 1: Volume Total de Unidades -->
+          <div class="porsche-card bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400">
+                Volume Total de Unidades
+              </span>
+              <span class="w-2 h-2 rounded-full bg-porsche-red"></span>
+            </div>
+            <div class="my-3.5">
+              <div id="kpi-units" class="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight text-porsche-graphite dark:text-white">
+                100
+              </div>
+              <p id="kpi-units-sub" class="text-xs text-porsche-muted dark:text-neutral-400 mt-1.5 tabular-nums">
+                44% entregues · 14% em trânsito
+              </p>
+            </div>
+            <div class="w-full bg-porsche-canvas dark:bg-porsche-obsidian h-1 rounded-full overflow-hidden">
+              <div id="kpi-units-bar" class="bg-porsche-red h-full transition-all duration-500" style="width: 100%"></div>
+            </div>
+          </div>
+
+          <!-- KPI 2: Receita Bruta & Ticket Médio -->
+          <div class="porsche-card bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400">
+                Receita Bruta Consolidada
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-porsche-gold">USD</span>
+            </div>
+            <div class="my-3.5">
+              <div id="kpi-revenue" class="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight text-porsche-graphite dark:text-white">
+                $ 12.827.851
+              </div>
+              <p id="kpi-ticket-sub" class="text-xs text-porsche-muted dark:text-neutral-400 mt-1.5 tabular-nums">
+                Ticket Médio: <strong class="text-porsche-graphite dark:text-neutral-200">$ 128.279</strong> / veículo
+              </p>
+            </div>
+            <div class="h-[2px] w-10 bg-porsche-gold"></div>
+          </div>
+
+          <!-- KPI 3: Modelo Líder no Recorte -->
+          <div class="porsche-card bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder p-5 sm:p-6 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400">
+                Modelo Líder no Recorte
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[4px] bg-porsche-canvas dark:bg-porsche-obsidian text-porsche-graphite dark:text-neutral-300">
+                Top 1
+              </span>
+            </div>
+            <div class="my-3.5">
+              <div id="kpi-top-model" class="text-xl sm:text-2xl font-bold tracking-tight text-porsche-graphite dark:text-white truncate" title="911 Turbo S">
+                911 Turbo S
+              </div>
+              <p id="kpi-top-model-sub" class="text-xs text-porsche-muted dark:text-neutral-400 mt-1.5 tabular-nums">
+                3 un. · Receita de $ 726.300
+              </p>
+            </div>
+            <div class="h-[2px] w-10 bg-porsche-graphite dark:bg-neutral-400"></div>
+          </div>
+
+          <!-- KPI 4: Ano-Modelo Dominante no Recorte -->
+          <div class="porsche-card bg-porsche-obsidian dark:bg-porsche-darkSurface border border-porsche-obsidian dark:border-porsche-gold/40 p-5 sm:p-6 flex flex-col justify-between text-white">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-neutral-400">
+                Ano-Modelo Dominante
+              </span>
+              <span class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-[4px] bg-porsche-red text-white">
+                Safra Líder
+              </span>
+            </div>
+            <div class="my-3.5">
+              <div id="kpi-dominant-year" class="text-3xl sm:text-4xl font-bold tabular-nums tracking-tight text-white">
+                2024
+              </div>
+              <p id="kpi-dominant-year-sub" class="text-xs text-neutral-300 mt-1.5 tabular-nums">
+                29 unidades · 29,0% de participação
+              </p>
+            </div>
+            <div class="h-[2px] w-10 bg-porsche-red"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 2: SECTION 01 — PRINCIPAIS MODELOS VENDIDOS POR CIDADE -->
+    <section class="bg-white dark:bg-porsche-obsidian border-b border-porsche-border dark:border-porsche-darkBorder py-10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-6">
+        
+        <!-- Editorial Section Header 01 -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-porsche-border dark:border-porsche-darkBorder pb-4">
+          <div class="flex items-baseline gap-4">
+            <span class="font-display font-extrabold text-2xl sm:text-3xl text-porsche-red tabular-nums">01</span>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-porsche-muted dark:text-neutral-400">
+                Geografia & Portfólio Regional
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-porsche-graphite dark:text-white">
+                Principais Modelos Vendidos por Cidade
+              </h2>
+            </div>
+          </div>
+          <p class="text-xs text-porsche-muted dark:text-neutral-400 max-w-md">
+            Clique em uma cidade no gráfico ou na matriz executiva para filtrar instantaneamente aquela praça comercial.
+          </p>
+        </div>
+
+        <!-- Split Layout: Left Chart | Right City Executive Matrix -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          
+          <!-- Left (5 Cols): Interactive Horizontal Bar Chart -->
+          <div class="lg:col-span-5 porsche-card bg-porsche-canvas/60 dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <h3 class="text-sm font-bold text-porsche-graphite dark:text-white">
+                  Top Praças Comerciais
+                </h3>
+                <p class="text-[11px] text-porsche-muted dark:text-neutral-400">
+                  Ranking dinâmico (clique para filtrar cidade)
+                </p>
+              </div>
+              <!-- Metric Toggle: Unidades vs Receita USD -->
+              <div class="inline-flex rounded-[4px] bg-white dark:bg-porsche-obsidian p-0.5 border border-porsche-border dark:border-porsche-darkBorder">
+                <button id="btn-metric-units" type="button" class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-[3px] bg-porsche-obsidian text-white dark:bg-porsche-red transition-colors">
+                  Unidades
+                </button>
+                <button id="btn-metric-revenue" type="button" class="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-[3px] text-porsche-muted hover:text-porsche-graphite dark:hover:text-white transition-colors">
+                  Receita USD
+                </button>
+              </div>
+            </div>
+
+            <div class="h-[380px] w-full relative">
+              <canvas id="chart-cities"></canvas>
+            </div>
+          </div>
+
+          <!-- Right (7 Cols): Executive Matrix by City -->
+          <div class="lg:col-span-7 porsche-card bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder p-5 sm:p-6 flex flex-col justify-between space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <h3 class="text-sm font-bold text-porsche-graphite dark:text-white">
+                  Matriz Executiva por Cidade
+                </h3>
+                <p id="city-matrix-subtitle" class="text-[11px] text-porsche-muted dark:text-neutral-400 tabular-nums">
+                  79 praças mapeadas no recorte
+                </p>
+              </div>
+              <!-- Quick Search Box -->
+              <div class="relative w-full sm:w-64">
+                <input id="input-city-search" type="text" placeholder="Buscar cidade ou modelo..." class="w-full bg-porsche-canvas dark:bg-porsche-obsidian border border-porsche-border dark:border-porsche-darkBorder rounded-[4px] pl-8 pr-3 py-1.5 text-xs text-porsche-graphite dark:text-white placeholder:text-porsche-muted focus:outline-none focus:border-porsche-red transition-colors" />
+                <svg class="w-3.5 h-3.5 text-porsche-muted absolute left-2.5 top-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto max-h-[380px] overflow-y-auto border border-porsche-border dark:border-porsche-darkBorder rounded-[4px]">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-porsche-canvas dark:bg-porsche-obsidian sticky top-0 z-10 border-b border-porsche-border dark:border-porsche-darkBorder">
+                  <tr>
+                    <th class="py-2.5 px-3.5 text-[10px] font-bold uppercase tracking-[0.14em] text-porsche-muted dark:text-neutral-400">Cidade & Estado</th>
+                    <th class="py-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-porsche-muted dark:text-neutral-400 text-center">Unid.</th>
+                    <th class="py-2.5 px-3.5 text-[10px] font-bold uppercase tracking-[0.14em] text-porsche-muted dark:text-neutral-400">Principal(is) Modelo(s)</th>
+                    <th class="py-2.5 px-3 text-[10px] font-bold uppercase tracking-[0.14em] text-porsche-muted dark:text-neutral-400">Linha Dominante</th>
+                    <th class="py-2.5 px-3.5 text-[10px] font-bold uppercase tracking-[0.14em] text-porsche-muted dark:text-neutral-400 text-right">Receita Total</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-city-matrix" class="divide-y divide-porsche-border dark:divide-porsche-darkBorder text-xs">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BAND 3: SECTION 02 — ANO DO MODELO MAIS VENDIDO POR PERÍODO -->
+    <section class="bg-porsche-canvas dark:bg-porsche-obsidian/60 border-b border-porsche-border dark:border-porsche-darkBorder py-10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-6">
+        
+        <!-- Editorial Section Header 02 -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-porsche-border dark:border-porsche-darkBorder pb-4">
+          <div class="flex items-baseline gap-4">
+            <span class="font-display font-extrabold text-2xl sm:text-3xl text-porsche-red tabular-nums">02</span>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-porsche-muted dark:text-neutral-400">
+                Safras & Renovação de Frota
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-porsche-graphite dark:text-white">
+                Ano do Modelo Mais Vendido por Período
+              </h2>
+            </div>
+          </div>
+          <p class="text-xs text-porsche-muted dark:text-neutral-400">
+            Cruzamento entre o Período da Venda (2024–2027 + Sem Data) e o Ano-Modelo (2020–2026)
+          </p>
+        </div>
+
+        <div class="porsche-card bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder p-5 sm:p-7 space-y-6">
+          
+          <!-- Dynamic Editorial Callout Answer -->
+          <div class="bg-porsche-canvas dark:bg-porsche-obsidian border-l-4 border-porsche-red p-4 sm:p-5 rounded-r-[4px] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div class="space-y-1">
+              <span class="text-[10px] font-bold uppercase tracking-[0.18em] text-porsche-red">
+                Diagnóstico Executivo do Período
+              </span>
+              <p id="period-executive-answer" class="text-sm sm:text-base font-medium text-porsche-graphite dark:text-white leading-relaxed">
+                Carregando análise temporal...
+              </p>
+            </div>
+            <div id="period-year-badges" class="flex flex-wrap gap-1.5 shrink-0">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+
+          <!-- Chart + Summary Mini-Table Split -->
+          <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-center">
+            
+            <!-- Stacked/Grouped Chart (7 Cols) -->
+            <div class="xl:col-span-7 h-[320px] w-full relative">
+              <canvas id="chart-period-modelyear"></canvas>
+            </div>
+
+            <!-- Mini Summary Table by Sale Period (5 Cols) -->
+            <div class="xl:col-span-5 border border-porsche-border dark:border-porsche-darkBorder rounded-[4px] overflow-hidden">
+              <div class="bg-porsche-obsidian text-white px-4 py-2.5 flex items-center justify-between">
+                <span class="text-[10px] font-bold uppercase tracking-[0.16em]">Ano-Modelo Campeão por Período</span>
+                <span class="text-[10px] text-porsche-gold font-semibold">Resumo Temporal</span>
+              </div>
+              <table class="w-full text-left border-collapse text-xs">
+                <thead class="bg-porsche-canvas dark:bg-porsche-obsidian/80 border-b border-porsche-border dark:border-porsche-darkBorder">
+                  <tr>
+                    <th class="py-2.5 px-3.5 text-[10px] font-bold uppercase tracking-wider text-porsche-muted dark:text-neutral-400">Período Venda</th>
+                    <th class="py-2.5 px-3 text-[10px] font-bold uppercase tracking-wider text-porsche-muted dark:text-neutral-400 text-center">Total Vendas</th>
+                    <th class="py-2.5 px-3.5 text-[10px] font-bold uppercase tracking-wider text-porsche-muted dark:text-neutral-400">Ano-Modelo Campeão</th>
+                    <th class="py-2.5 px-3.5 text-[10px] font-bold uppercase tracking-wider text-porsche-muted dark:text-neutral-400 text-right">Share</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody-period-summary" class="divide-y divide-porsche-border dark:divide-porsche-darkBorder">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BAND 4: SECTION 03 — INSIGHTS DE POPULARIDADE & PERFIL DE VENDAS POR CIDADE -->
+    <section class="bg-white dark:bg-porsche-obsidian border-b border-porsche-border dark:border-porsche-darkBorder py-10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-6">
+        
+        <!-- Editorial Section Header 03 -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-porsche-border dark:border-porsche-darkBorder pb-4">
+          <div class="flex items-baseline gap-4">
+            <span class="font-display font-extrabold text-2xl sm:text-3xl text-porsche-red tabular-nums">03</span>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-porsche-gold">
+                Inteligência Estratégica Regional
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-porsche-graphite dark:text-white">
+                Insights de Popularidade & Perfil de Vendas por Cidade
+              </h2>
+            </div>
+          </div>
+          <span class="text-[11px] font-semibold text-porsche-muted dark:text-neutral-400 bg-porsche-canvas dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder px-3 py-1 rounded-[4px] self-start md:self-auto">
+            Recalculado Automaticamente a Cada Filtro
+          </span>
+        </div>
+
+        <!-- 4 Dynamic Strategic Insight Cards -->
+        <div id="grid-strategic-insights" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- BAND 5: SECTION 04 — REGISTRO ANALÍTICO DE TRANSAÇÕES (PAGINATED TABLE) -->
+    <section class="bg-porsche-canvas dark:bg-porsche-obsidian/60 py-10">
+      <div class="max-w-[1440px] mx-auto px-4 sm:px-8 space-y-6">
+        
+        <!-- Editorial Section Header 04 -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-porsche-border dark:border-porsche-darkBorder pb-4">
+          <div class="flex items-baseline gap-4">
+            <span class="font-display font-extrabold text-2xl sm:text-3xl text-porsche-red tabular-nums">04</span>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-[0.2em] text-porsche-muted dark:text-neutral-400">
+                Auditoria & Rastreabilidade Completa
+              </span>
+              <h2 class="text-xl sm:text-2xl font-bold tracking-tight text-porsche-graphite dark:text-white">
+                Registro Analítico de Transações
+              </h2>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <button id="btn-toggle-ledger" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-[4px] text-xs font-semibold bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder text-porsche-graphite dark:text-white hover:border-porsche-red transition-colors">
+              <span id="toggle-ledger-label">Recolher Tabela</span>
+              <svg id="toggle-ledger-icon" class="w-3.5 h-3.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="18 15 12 9 6 15"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Collapsible Paginated Table Card -->
+        <div id="ledger-wrapper" class="porsche-card bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse whitespace-nowrap text-xs">
+              <thead class="bg-porsche-obsidian text-white">
+                <tr>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em]">ID</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em]">Data Venda</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em]">Modelo Porsche</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em] text-center">Ano-Modelo</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em]">Cidade / Estado</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em]">Método Pagamento</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em] text-right">Quilometragem</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em] text-right">Valor (USD)</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em]">Consultor</th>
+                  <th class="py-3 px-4 text-[10px] font-bold uppercase tracking-[0.14em]">Status Entrega</th>
+                </tr>
+              </thead>
+              <tbody id="tbody-ledger" class="divide-y divide-porsche-border dark:divide-porsche-darkBorder">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Pagination Controls -->
+          <div class="px-4 py-3.5 bg-porsche-canvas/70 dark:bg-porsche-obsidian/60 border-t border-porsche-border dark:border-porsche-darkBorder flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span id="pagination-info" class="text-xs text-porsche-muted dark:text-neutral-400 tabular-nums">
+              Exibindo 1–15 de 100 registros
+            </span>
+            <div class="flex items-center gap-1.5">
+              <button id="btn-prev-page" type="button" class="px-3 py-1.5 rounded-[4px] text-xs font-semibold bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder text-porsche-graphite dark:text-white disabled:opacity-40 hover:border-porsche-red transition-colors">
+                Anterior
+              </button>
+              <span id="page-indicator" class="px-3 py-1.5 text-xs font-bold tabular-nums text-porsche-graphite dark:text-white">
+                Página 1 de 7
+              </span>
+              <button id="btn-next-page" type="button" class="px-3 py-1.5 rounded-[4px] text-xs font-semibold bg-white dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder text-porsche-graphite dark:text-white disabled:opacity-40 hover:border-porsche-red transition-colors">
+                Próxima
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- EDITORIAL FOOTER -->
+  <footer class="bg-porsche-obsidian text-neutral-400 border-t border-neutral-800">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <span class="font-display font-extrabold text-sm tracking-[0.38em] text-white uppercase">PORSCHE</span>
+        <span class="text-neutral-700">|</span>
+        <span class="text-xs text-neutral-400">Brasil · Executive Sales Intelligence</span>
+      </div>
+      <p class="text-[11px] text-neutral-500 text-center sm:text-right">
+        Base Sanitizada Oficial (100 Operações) · Design System inspirado em porsche.com/brazil/pt
+      </p>
+    </div>
+  </footer>
+
+  <!-- ELEGANT TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-porsche-obsidian text-white border border-neutral-700 px-5 py-3 rounded-[4px] shadow-2xl flex items-center gap-3 text-xs font-medium">
+    <span class="w-2 h-2 rounded-full bg-porsche-red"></span>
+    <span id="toast-msg">Notificação</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE SANITIZED DATASET (100 EXACT RECORDS)
+    // =========================================================================
+    const RAW_DATA = [{"sale_id":6,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"718 Cayman","ModelYearSanitized":2022,"SalesPriceSanitized":79500.0,"VehicleMileageSanitized":9800,"PayMethodSanitized":"Credit Card","CitySanitized":"Boston","StateSanitized":"MA","salesperson":"Kevin","DeliveryStatusSanitized":"Delivered"},{"sale_id":7,"SaleDateSanitized":"2024-03-14","PorscheModelSanitized":"911 Turbo S","ModelYearSanitized":2024,"SalesPriceSanitized":235000.0,"VehicleMileageSanitized":1200,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Seattle","StateSanitized":"WA","salesperson":"Amanda Scott","DeliveryStatusSanitized":"Delivered"},{"sale_id":8,"SaleDateSanitized":"2024-04-18","PorscheModelSanitized":"Cayenne Coupe","ModelYearSanitized":2023,"SalesPriceSanitized":112750.0,"VehicleMileageSanitized":6400,"PayMethodSanitized":"Financing","CitySanitized":"Austin","StateSanitized":"TX","salesperson":"Brian Hall","DeliveryStatusSanitized":"In Transit"},{"sale_id":9,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Macan S","ModelYearSanitized":2021,"SalesPriceSanitized":68900.0,"VehicleMileageSanitized":28,"PayMethodSanitized":"Cash","CitySanitized":"Denver","StateSanitized":"CO","salesperson":"Jessica","DeliveryStatusSanitized":"Pending"},{"sale_id":10,"SaleDateSanitized":"2024-05-22","PorscheModelSanitized":"Taycan 4S","ModelYearSanitized":2024,"SalesPriceSanitized":121000.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Los Angeles","StateSanitized":"CA","salesperson":"Thomas King","DeliveryStatusSanitized":"Delivered"},{"sale_id":11,"SaleDateSanitized":"2024-08-06","PorscheModelSanitized":"Panamera 4","ModelYearSanitized":2023,"SalesPriceSanitized":104500.0,"VehicleMileageSanitized":14500,"PayMethodSanitized":"Credit Card","CitySanitized":"Miami","StateSanitized":"FL","salesperson":"Lisa Ray","DeliveryStatusSanitized":"Cancelled"},{"sale_id":12,"SaleDateSanitized":"2024-07-11","PorscheModelSanitized":"911 Carrera S","ModelYearSanitized":2020,"SalesPriceSanitized":96300.0,"VehicleMileageSanitized":41000,"PayMethodSanitized":"Lease","CitySanitized":"New York","StateSanitized":"NY","salesperson":"Mark Evans","DeliveryStatusSanitized":"Delivered"},{"sale_id":13,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Cayenne E-Hybrid","ModelYearSanitized":2022,"SalesPriceSanitized":89750.0,"VehicleMileageSanitized":11744,"PayMethodSanitized":"Wire Transfer","CitySanitized":"San Diego","StateSanitized":"CA","salesperson":"Nancy Reed","DeliveryStatusSanitized":"Pending Approval"},{"sale_id":14,"SaleDateSanitized":"2024-08-19","PorscheModelSanitized":"718 Boxster","ModelYearSanitized":2021,"SalesPriceSanitized":73500.0,"VehicleMileageSanitized":22300,"PayMethodSanitized":"Debit Card","CitySanitized":"Chicago","StateSanitized":"IL","salesperson":"George Bell","DeliveryStatusSanitized":"Shipped"},{"sale_id":15,"SaleDateSanitized":"2024-09-02","PorscheModelSanitized":"Macan GTS","ModelYearSanitized":2024,"SalesPriceSanitized":95000.0,"VehicleMileageSanitized":3500,"PayMethodSanitized":"Financing","CitySanitized":"Phoenix","StateSanitized":"AZ","salesperson":"Helen Brooks","DeliveryStatusSanitized":"In Transit"},{"sale_id":16,"SaleDateSanitized":"2024-09-17","PorscheModelSanitized":"Taycan Turbo","ModelYearSanitized":2023,"SalesPriceSanitized":153200.5,"VehicleMileageSanitized":11,"PayMethodSanitized":"ACH Payment","CitySanitized":"Dallas","StateSanitized":"TX","salesperson":"Samuel Price","DeliveryStatusSanitized":"Delivered"},{"sale_id":17,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"911 GT3","ModelYearSanitized":2024,"SalesPriceSanitized":241000.0,"VehicleMileageSanitized":750,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Las Vegas","StateSanitized":"NV","salesperson":"Peter Ford","DeliveryStatusSanitized":"Pending"},{"sale_id":18,"SaleDateSanitized":"2024-05-11","PorscheModelSanitized":"Panamera Turbo S","ModelYearSanitized":2022,"SalesPriceSanitized":132000.0,"VehicleMileageSanitized":19250,"PayMethodSanitized":"Cash","CitySanitized":"San Jose","StateSanitized":"CA","salesperson":"Angela Green","DeliveryStatusSanitized":"Delivered"},{"sale_id":19,"SaleDateSanitized":"2024-12-12","PorscheModelSanitized":"Cayenne Turbo GT","ModelYearSanitized":2024,"SalesPriceSanitized":188000.0,"VehicleMileageSanitized":2100,"PayMethodSanitized":"Crypto Payment","CitySanitized":"Houston","StateSanitized":"TX","salesperson":"Victor Stone","DeliveryStatusSanitized":"Awaiting Delivery"},{"sale_id":20,"SaleDateSanitized":"2024-12-25","PorscheModelSanitized":"911 Carrera Cabriolet","ModelYearSanitized":2023,"SalesPriceSanitized":127800.0,"VehicleMileageSanitized":12000,"PayMethodSanitized":"Credit Card","CitySanitized":"Atlanta","StateSanitized":"GA","salesperson":"Rachel Turner","DeliveryStatusSanitized":"Delivered"},{"sale_id":21,"SaleDateSanitized":"2025-01-06","PorscheModelSanitized":"Macan","ModelYearSanitized":2021,"SalesPriceSanitized":58900.0,"VehicleMileageSanitized":33700,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Orlando","StateSanitized":"FL","salesperson":"Chris Moore","DeliveryStatusSanitized":"Pending"},{"sale_id":22,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"718 Spyder RS","ModelYearSanitized":2024,"SalesPriceSanitized":164000.0,"VehicleMileageSanitized":900,"PayMethodSanitized":"Financing","CitySanitized":"Portland","StateSanitized":"OR","salesperson":"Laura Hill","DeliveryStatusSanitized":"In Transit"},{"sale_id":23,"SaleDateSanitized":"2025-02-14","PorscheModelSanitized":"Taycan Cross Turismo","ModelYearSanitized":2023,"SalesPriceSanitized":118500.0,"VehicleMileageSanitized":7800,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Charlotte","StateSanitized":"NC","salesperson":"Martin Young","DeliveryStatusSanitized":"Delivered"},{"sale_id":24,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Cayenne S","ModelYearSanitized":2022,"SalesPriceSanitized":91300.0,"VehicleMileageSanitized":16000,"PayMethodSanitized":"Credit Card","CitySanitized":"Nashville","StateSanitized":"TN","salesperson":"Diana Cooper","DeliveryStatusSanitized":"Pending"},{"sale_id":25,"SaleDateSanitized":"2025-03-21","PorscheModelSanitized":"911 Targa 4S","ModelYearSanitized":2024,"SalesPriceSanitized":158750.0,"VehicleMileageSanitized":2500,"PayMethodSanitized":"Lease","CitySanitized":"Minneapolis","StateSanitized":"MN","salesperson":"Steve Gray","DeliveryStatusSanitized":"Delivered"},{"sale_id":26,"SaleDateSanitized":"2025-03-28","PorscheModelSanitized":"Panamera","ModelYearSanitized":2020,"SalesPriceSanitized":72000.0,"VehicleMileageSanitized":49000,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Philadelphia","StateSanitized":"PA","salesperson":"Olivia Ross","DeliveryStatusSanitized":"Cancelled"},{"sale_id":27,"SaleDateSanitized":"2025-04-09","PorscheModelSanitized":"Macan Electric","ModelYearSanitized":2025,"SalesPriceSanitized":86500.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Wire Transfer","CitySanitized":"San Antonio","StateSanitized":"TX","salesperson":"Patrick Wood","DeliveryStatusSanitized":"Delivered"},{"sale_id":28,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"911 Dakar","ModelYearSanitized":2024,"SalesPriceSanitized":270000.0,"VehicleMileageSanitized":1050,"PayMethodSanitized":"Cash","CitySanitized":"Salt Lake City","StateSanitized":"UT","salesperson":"Karen Diaz","DeliveryStatusSanitized":"Awaiting Pickup"},{"sale_id":29,"SaleDateSanitized":"2025-05-12","PorscheModelSanitized":"Taycan GTS","ModelYearSanitized":2023,"SalesPriceSanitized":139000.0,"VehicleMileageSanitized":6250,"PayMethodSanitized":"Financing","CitySanitized":"Raleigh","StateSanitized":"NC","salesperson":"Justin Cox","DeliveryStatusSanitized":"In Transit"},{"sale_id":30,"SaleDateSanitized":"2025-06-18","PorscheModelSanitized":"Cayenne","ModelYearSanitized":2021,"SalesPriceSanitized":76800.0,"VehicleMileageSanitized":38400,"PayMethodSanitized":"Credit Card","CitySanitized":"Detroit","StateSanitized":"MI","salesperson":"Betty Ward","DeliveryStatusSanitized":"Delivered"},{"sale_id":31,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"718 Cayman GT4 RS","ModelYearSanitized":2024,"SalesPriceSanitized":173600.0,"VehicleMileageSanitized":400,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Columbus","StateSanitized":"OH","salesperson":"Gary Reed","DeliveryStatusSanitized":"Pending"},{"sale_id":32,"SaleDateSanitized":"2025-07-07","PorscheModelSanitized":"911 Carrera GTS","ModelYearSanitized":2022,"SalesPriceSanitized":119900.0,"VehicleMileageSanitized":13600,"PayMethodSanitized":"Cash","CitySanitized":"Indianapolis","StateSanitized":"IN","salesperson":"Maria Foster","DeliveryStatusSanitized":"Delivered"},{"sale_id":33,"SaleDateSanitized":"2025-07-22","PorscheModelSanitized":"Panamera 4 E-Hybrid","ModelYearSanitized":2023,"SalesPriceSanitized":109250.0,"VehicleMileageSanitized":8900,"PayMethodSanitized":"Lease","CitySanitized":"Fort Worth","StateSanitized":"TX","salesperson":"Harold Bennett","DeliveryStatusSanitized":"In Transit"},{"sale_id":34,"SaleDateSanitized":"2025-08-14","PorscheModelSanitized":"Macan T","ModelYearSanitized":2022,"SalesPriceSanitized":82000.0,"VehicleMileageSanitized":21750,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Jacksonville","StateSanitized":"FL","salesperson":"Teresa Cook","DeliveryStatusSanitized":"Delivered"},{"sale_id":35,"SaleDateSanitized":"2025-09-01","PorscheModelSanitized":"Taycan Turbo S","ModelYearSanitized":2025,"SalesPriceSanitized":214000.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Crypto Payment","CitySanitized":"San Diego","StateSanitized":"CA","salesperson":"Frank Morgan","DeliveryStatusSanitized":"Pending Review"},{"sale_id":36,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"911 Carrera","ModelYearSanitized":2024,"SalesPriceSanitized":124500.0,"VehicleMileageSanitized":4800,"PayMethodSanitized":"Credit Card","CitySanitized":"Tampa","StateSanitized":"FL","salesperson":"Natalie","DeliveryStatusSanitized":"Delivered"},{"sale_id":37,"SaleDateSanitized":"2025-09-18","PorscheModelSanitized":"Cayenne S","ModelYearSanitized":2023,"SalesPriceSanitized":98200.0,"VehicleMileageSanitized":12200,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Sacramento","StateSanitized":"CA","salesperson":"Eric Woods","DeliveryStatusSanitized":"Pending"},{"sale_id":38,"SaleDateSanitized":"2025-10-04","PorscheModelSanitized":"Macan","ModelYearSanitized":2022,"SalesPriceSanitized":67500.0,"VehicleMileageSanitized":24100,"PayMethodSanitized":"Financing","CitySanitized":"Cleveland","StateSanitized":"OH","salesperson":"Patricia Fox","DeliveryStatusSanitized":"Delivered"},{"sale_id":39,"SaleDateSanitized":"2025-10-12","PorscheModelSanitized":"Taycan","ModelYearSanitized":2025,"SalesPriceSanitized":116900.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Milwaukee","StateSanitized":"WI","salesperson":"Alan Price","DeliveryStatusSanitized":"In Transit"},{"sale_id":40,"SaleDateSanitized":"2025-10-29","PorscheModelSanitized":"Panamera 4S","ModelYearSanitized":2024,"SalesPriceSanitized":112000.0,"VehicleMileageSanitized":10,"PayMethodSanitized":"Cash","CitySanitized":"Kansas City","StateSanitized":"MO","salesperson":"Sandra Hill","DeliveryStatusSanitized":"Delivered"},{"sale_id":41,"SaleDateSanitized":"2025-02-11","PorscheModelSanitized":"718 Boxster","ModelYearSanitized":2021,"SalesPriceSanitized":74000.0,"VehicleMileageSanitized":31000,"PayMethodSanitized":"Debit Card","CitySanitized":"Omaha","StateSanitized":"NE","salesperson":"Victor Lee","DeliveryStatusSanitized":"Cancelled"},{"sale_id":42,"SaleDateSanitized":"2025-11-16","PorscheModelSanitized":"911 Turbo","ModelYearSanitized":2024,"SalesPriceSanitized":198300.0,"VehicleMileageSanitized":2400,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Albuquerque","StateSanitized":"NM","salesperson":"Monica","DeliveryStatusSanitized":"Awaiting Delivery"},{"sale_id":43,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Cayenne Coupe","ModelYearSanitized":2023,"SalesPriceSanitized":103750.0,"VehicleMileageSanitized":6773,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Tucson","StateSanitized":"AZ","salesperson":"Gregory Adams","DeliveryStatusSanitized":"Pending Approval"},{"sale_id":44,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Macan GTS","ModelYearSanitized":2024,"SalesPriceSanitized":93600.0,"VehicleMileageSanitized":5800,"PayMethodSanitized":"Financing","CitySanitized":"Fresno","StateSanitized":"CA","salesperson":"Laura West","DeliveryStatusSanitized":"Shipped"},{"sale_id":45,"SaleDateSanitized":"2025-12-07","PorscheModelSanitized":"Taycan 4S","ModelYearSanitized":2025,"SalesPriceSanitized":129000.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"ACH Payment","CitySanitized":"Virginia Beach","StateSanitized":"VA","salesperson":"Henry King","DeliveryStatusSanitized":"In Transit"},{"sale_id":46,"SaleDateSanitized":"2025-12-22","PorscheModelSanitized":"Panamera Turbo","ModelYearSanitized":2022,"SalesPriceSanitized":136000.0,"VehicleMileageSanitized":18400,"PayMethodSanitized":"Credit Card","CitySanitized":"Colorado Springs","StateSanitized":"CO","salesperson":"Amber Clark","DeliveryStatusSanitized":"Delivered"},{"sale_id":47,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"911 GT3 RS","ModelYearSanitized":2024,"SalesPriceSanitized":286500.0,"VehicleMileageSanitized":700,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Arlington","StateSanitized":"TX","salesperson":"Peter Lane","DeliveryStatusSanitized":"Pending"},{"sale_id":48,"SaleDateSanitized":"2026-01-08","PorscheModelSanitized":"Cayenne E-Hybrid","ModelYearSanitized":2023,"SalesPriceSanitized":92800.0,"VehicleMileageSanitized":15000,"PayMethodSanitized":"Lease","CitySanitized":"Bakersfield","StateSanitized":"CA","salesperson":"Grace Morris","DeliveryStatusSanitized":"Delivered"},{"sale_id":49,"SaleDateSanitized":"2026-01-15","PorscheModelSanitized":"Macan T","ModelYearSanitized":2022,"SalesPriceSanitized":72400.0,"VehicleMileageSanitized":19750,"PayMethodSanitized":"Cash","CitySanitized":"Mesa","StateSanitized":"AZ","salesperson":"Kyle Perry","DeliveryStatusSanitized":"Awaiting Pickup"},{"sale_id":50,"SaleDateSanitized":"2026-01-28","PorscheModelSanitized":"Taycan Turbo","ModelYearSanitized":2025,"SalesPriceSanitized":158500.0,"VehicleMileageSanitized":3200,"PayMethodSanitized":"Crypto Payment","CitySanitized":"Atlanta","StateSanitized":"GA","salesperson":"Megan Reed","DeliveryStatusSanitized":"Delivered"},{"sale_id":51,"SaleDateSanitized":"2026-02-03","PorscheModelSanitized":"718 Cayman","ModelYearSanitized":2021,"SalesPriceSanitized":69900.0,"VehicleMileageSanitized":27600,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Long Beach","StateSanitized":"CA","salesperson":"Carl Simmons","DeliveryStatusSanitized":"Pending"},{"sale_id":52,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"911 Targa 4","ModelYearSanitized":2024,"SalesPriceSanitized":141250.0,"VehicleMileageSanitized":2100,"PayMethodSanitized":"Financing","CitySanitized":"Oakland","StateSanitized":"CA","salesperson":"Linda Cole","DeliveryStatusSanitized":"In Transit"},{"sale_id":53,"SaleDateSanitized":"2026-02-19","PorscheModelSanitized":"Panamera","ModelYearSanitized":2020,"SalesPriceSanitized":71500.0,"VehicleMileageSanitized":52000,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Tulsa","StateSanitized":"OK","salesperson":"Martin Brooks","DeliveryStatusSanitized":"Delivered"},{"sale_id":54,"SaleDateSanitized":"2026-02-25","PorscheModelSanitized":"Cayenne Turbo","ModelYearSanitized":2023,"SalesPriceSanitized":146800.0,"VehicleMileageSanitized":11300,"PayMethodSanitized":"Credit Card","CitySanitized":"Wichita","StateSanitized":"KS","salesperson":"Diana Long","DeliveryStatusSanitized":"Pending"},{"sale_id":55,"SaleDateSanitized":"2026-03-01","PorscheModelSanitized":"Macan Electric","ModelYearSanitized":2025,"SalesPriceSanitized":89700.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Lease","CitySanitized":"New Orleans","StateSanitized":"LA","salesperson":"Steve Ross","DeliveryStatusSanitized":"Delivered"},{"sale_id":56,"SaleDateSanitized":"2026-03-14","PorscheModelSanitized":"911 Carrera S","ModelYearSanitized":2022,"SalesPriceSanitized":104600.0,"VehicleMileageSanitized":15900,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Honolulu","StateSanitized":"HI","salesperson":"Olivia Cruz","DeliveryStatusSanitized":"Cancelled"},{"sale_id":57,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Taycan GTS","ModelYearSanitized":2024,"SalesPriceSanitized":142000.0,"VehicleMileageSanitized":6600,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Anaheim","StateSanitized":"CA","salesperson":"Patrick Wood","DeliveryStatusSanitized":"Delivered"},{"sale_id":58,"SaleDateSanitized":"2026-04-08","PorscheModelSanitized":"Cayenne","ModelYearSanitized":2021,"SalesPriceSanitized":78400.0,"VehicleMileageSanitized":40250,"PayMethodSanitized":"Cash","CitySanitized":"Henderson","StateSanitized":"NV","salesperson":"Karen Stone","DeliveryStatusSanitized":"Awaiting Review"},{"sale_id":59,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"718 Spyder RS","ModelYearSanitized":2025,"SalesPriceSanitized":169000.0,"VehicleMileageSanitized":850,"PayMethodSanitized":"Financing","CitySanitized":"Lexington","StateSanitized":"KY","salesperson":"Justin Fox","DeliveryStatusSanitized":"In Transit"},{"sale_id":60,"SaleDateSanitized":"2026-04-21","PorscheModelSanitized":"911 Dakar","ModelYearSanitized":2024,"SalesPriceSanitized":268900.0,"VehicleMileageSanitized":1400,"PayMethodSanitized":"Credit Card","CitySanitized":"Riverside","StateSanitized":"CA","salesperson":"Betty James","DeliveryStatusSanitized":"Delivered"},{"sale_id":61,"SaleDateSanitized":"2026-04-29","PorscheModelSanitized":"Panamera 4","ModelYearSanitized":2023,"SalesPriceSanitized":101300.0,"VehicleMileageSanitized":12700,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Corpus Christi","StateSanitized":"TX","salesperson":"Gary Price","DeliveryStatusSanitized":"Pending"},{"sale_id":62,"SaleDateSanitized":"2026-05-05","PorscheModelSanitized":"Macan S","ModelYearSanitized":2021,"SalesPriceSanitized":66750.0,"VehicleMileageSanitized":29800,"PayMethodSanitized":"Cash","CitySanitized":"St. Louis","StateSanitized":"MO","salesperson":"Maria Green","DeliveryStatusSanitized":"Delivered"},{"sale_id":63,"SaleDateSanitized":"2026-05-14","PorscheModelSanitized":"Taycan Cross Turismo","ModelYearSanitized":2024,"SalesPriceSanitized":127900.0,"VehicleMileageSanitized":7500,"PayMethodSanitized":"Lease","CitySanitized":"Pittsburgh","StateSanitized":"PA","salesperson":"Harold Young","DeliveryStatusSanitized":"In Transit"},{"sale_id":64,"SaleDateSanitized":"2026-05-23","PorscheModelSanitized":"Cayenne Turbo GT","ModelYearSanitized":2025,"SalesPriceSanitized":200000.0,"VehicleMileageSanitized":1950,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Cincinnati","StateSanitized":"OH","salesperson":"Teresa Ward","DeliveryStatusSanitized":"Delivered"},{"sale_id":65,"SaleDateSanitized":"2026-06-02","PorscheModelSanitized":"911 Carrera Cabriolet","ModelYearSanitized":2023,"SalesPriceSanitized":132000.0,"VehicleMileageSanitized":8800,"PayMethodSanitized":"Crypto Payment","CitySanitized":"Anchorage","StateSanitized":"AK","salesperson":"Frank Reed","DeliveryStatusSanitized":"Pending Review"},{"sale_id":66,"SaleDateSanitized":"2026-06-15","PorscheModelSanitized":"718 Cayman GT4 RS","ModelYearSanitized":2024,"SalesPriceSanitized":176400.0,"VehicleMileageSanitized":600,"PayMethodSanitized":"Credit Card","CitySanitized":"Plano","StateSanitized":"TX","salesperson":"Angela Moore","DeliveryStatusSanitized":"Delivered"},{"sale_id":67,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Panamera 4 E-Hybrid","ModelYearSanitized":2022,"SalesPriceSanitized":108500.0,"VehicleMileageSanitized":16200,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Newark","StateSanitized":"NJ","salesperson":"Rachel West","DeliveryStatusSanitized":"Cancelled"},{"sale_id":68,"SaleDateSanitized":"2026-07-07","PorscheModelSanitized":"Macan","ModelYearSanitized":2021,"SalesPriceSanitized":59000.0,"VehicleMileageSanitized":36000,"PayMethodSanitized":"Financing","CitySanitized":"Greensboro","StateSanitized":"NC","salesperson":"Thomas Fox","DeliveryStatusSanitized":"Awaiting Delivery"},{"sale_id":69,"SaleDateSanitized":"2026-07-20","PorscheModelSanitized":"Taycan Turbo S","ModelYearSanitized":2025,"SalesPriceSanitized":218000.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Lincoln","StateSanitized":"NE","salesperson":"Lisa Dunn","DeliveryStatusSanitized":"Pending"},{"sale_id":70,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Cayenne S","ModelYearSanitized":2024,"SalesPriceSanitized":99950.0,"VehicleMileageSanitized":5300,"PayMethodSanitized":"Debit Card","CitySanitized":"Jersey City","StateSanitized":"NJ","salesperson":"Brian Allen","DeliveryStatusSanitized":"Delivered"},{"sale_id":71,"SaleDateSanitized":"2026-04-08","PorscheModelSanitized":"911 Carrera GTS","ModelYearSanitized":2024,"SalesPriceSanitized":121750.0,"VehicleMileageSanitized":5872,"PayMethodSanitized":"Credit Card","CitySanitized":"Chandler","StateSanitized":"AZ","salesperson":"George Hall","DeliveryStatusSanitized":"Delivered"},{"sale_id":72,"SaleDateSanitized":"2026-08-18","PorscheModelSanitized":"718 Boxster GTS","ModelYearSanitized":2023,"SalesPriceSanitized":91500.0,"VehicleMileageSanitized":13300,"PayMethodSanitized":"Lease","CitySanitized":"Reno","StateSanitized":"NV","salesperson":"Helen King","DeliveryStatusSanitized":"Shipped"},{"sale_id":73,"SaleDateSanitized":"2026-08-31","PorscheModelSanitized":"Panamera Turbo S","ModelYearSanitized":2022,"SalesPriceSanitized":134000.0,"VehicleMileageSanitized":20100,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Buffalo","StateSanitized":"NY","salesperson":"Samuel Price","DeliveryStatusSanitized":"In Transit"},{"sale_id":74,"SaleDateSanitized":"2026-09-09","PorscheModelSanitized":"Macan GTS","ModelYearSanitized":2024,"SalesPriceSanitized":96800.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"ACH Payment","CitySanitized":"Durham","StateSanitized":"NC","salesperson":"Peter Ford","DeliveryStatusSanitized":"Delivered"},{"sale_id":75,"SaleDateSanitized":"2026-09-17","PorscheModelSanitized":"Taycan 4S","ModelYearSanitized":2025,"SalesPriceSanitized":131600.0,"VehicleMileageSanitized":2900,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Laredo","StateSanitized":"TX","salesperson":"Angela Green","DeliveryStatusSanitized":"Pending Approval"},{"sale_id":76,"SaleDateSanitized":"2026-09-28","PorscheModelSanitized":"Cayenne E-Hybrid","ModelYearSanitized":2023,"SalesPriceSanitized":94300.0,"VehicleMileageSanitized":13100,"PayMethodSanitized":"Cash","CitySanitized":"Madison","StateSanitized":"WI","salesperson":"Victor Stone","DeliveryStatusSanitized":"Delivered"},{"sale_id":77,"SaleDateSanitized":"2026-10-06","PorscheModelSanitized":"911 Turbo S","ModelYearSanitized":2025,"SalesPriceSanitized":242000.0,"VehicleMileageSanitized":1100,"PayMethodSanitized":"Crypto Payment","CitySanitized":"Lubbock","StateSanitized":"TX","salesperson":"Rachel Turner","DeliveryStatusSanitized":"Awaiting Pickup"},{"sale_id":78,"SaleDateSanitized":"2026-10-16","PorscheModelSanitized":"718 Cayman S","ModelYearSanitized":2022,"SalesPriceSanitized":82750.0,"VehicleMileageSanitized":22500,"PayMethodSanitized":"Credit Card","CitySanitized":"Toledo","StateSanitized":"OH","salesperson":"Chris Moore","DeliveryStatusSanitized":"Cancelled"},{"sale_id":79,"SaleDateSanitized":"2026-10-29","PorscheModelSanitized":"Macan Electric","ModelYearSanitized":2026,"SalesPriceSanitized":91300.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Irvine","StateSanitized":"CA","salesperson":"Laura Hill","DeliveryStatusSanitized":"Delivered"},{"sale_id":80,"SaleDateSanitized":"2026-11-03","PorscheModelSanitized":"Panamera","ModelYearSanitized":2021,"SalesPriceSanitized":79900.0,"VehicleMileageSanitized":44800,"PayMethodSanitized":"Financing","CitySanitized":"Garland","StateSanitized":"TX","salesperson":"Martin Young","DeliveryStatusSanitized":"Pending"},{"sale_id":81,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Cayenne Coupe","ModelYearSanitized":2024,"SalesPriceSanitized":111000.0,"VehicleMileageSanitized":6700,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Irving","StateSanitized":"TX","salesperson":"Diana Cooper","DeliveryStatusSanitized":"In Transit"},{"sale_id":82,"SaleDateSanitized":"2026-12-11","PorscheModelSanitized":"911 Targa 4S","ModelYearSanitized":2023,"SalesPriceSanitized":156500.0,"VehicleMileageSanitized":4200,"PayMethodSanitized":"Cash","CitySanitized":"Chesapeake","StateSanitized":"VA","salesperson":"Steve Gray","DeliveryStatusSanitized":"Delivered"},{"sale_id":83,"SaleDateSanitized":"2026-12-24","PorscheModelSanitized":"Taycan","ModelYearSanitized":2025,"SalesPriceSanitized":119900.0,"VehicleMileageSanitized":1250,"PayMethodSanitized":"Lease","CitySanitized":"Scottsdale","StateSanitized":"AZ","salesperson":"Olivia Ross","DeliveryStatusSanitized":"Pending"},{"sale_id":84,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Macan T","ModelYearSanitized":2022,"SalesPriceSanitized":73200.0,"VehicleMileageSanitized":18600,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Norfolk","StateSanitized":"VA","salesperson":"Patrick Wood","DeliveryStatusSanitized":"Delivered"},{"sale_id":85,"SaleDateSanitized":"2026-12-28","PorscheModelSanitized":"911 GT3","ModelYearSanitized":2024,"SalesPriceSanitized":224000.0,"VehicleMileageSanitized":3000,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Boise","StateSanitized":"ID","salesperson":"Karen Diaz","DeliveryStatusSanitized":"Awaiting Delivery"},{"sale_id":86,"SaleDateSanitized":"2027-01-15","PorscheModelSanitized":"911 Carrera","ModelYearSanitized":2024,"SalesPriceSanitized":126900.0,"VehicleMileageSanitized":7200,"PayMethodSanitized":"Credit Card","CitySanitized":"Orlando","StateSanitized":"FL","salesperson":"Kevin Brown","DeliveryStatusSanitized":"Delivered"},{"sale_id":87,"SaleDateSanitized":"2027-01-29","PorscheModelSanitized":"Cayenne","ModelYearSanitized":2023,"SalesPriceSanitized":84500.0,"VehicleMileageSanitized":21400,"PayMethodSanitized":"Bank Transfer","CitySanitized":"San Jose","StateSanitized":"CA","salesperson":"Amanda Lee","DeliveryStatusSanitized":"Pending"},{"sale_id":88,"SaleDateSanitized":"2027-02-11","PorscheModelSanitized":"Macan S","ModelYearSanitized":2022,"SalesPriceSanitized":69800.0,"VehicleMileageSanitized":26300,"PayMethodSanitized":"Financing","CitySanitized":"Tampa","StateSanitized":"FL","salesperson":"Brian Hall","DeliveryStatusSanitized":"Delivered"},{"sale_id":89,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Taycan 4S","ModelYearSanitized":2025,"SalesPriceSanitized":132700.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Denver","StateSanitized":"CO","salesperson":"Jessica White","DeliveryStatusSanitized":"In Transit"},{"sale_id":90,"SaleDateSanitized":"2027-03-05","PorscheModelSanitized":"Panamera","ModelYearSanitized":2021,"SalesPriceSanitized":81000.0,"VehicleMileageSanitized":42,"PayMethodSanitized":"Cash","CitySanitized":"Austin","StateSanitized":"TX","salesperson":"Thomas King","DeliveryStatusSanitized":"Delivered"},{"sale_id":91,"SaleDateSanitized":"2027-03-18","PorscheModelSanitized":"718 Cayman","ModelYearSanitized":2023,"SalesPriceSanitized":78900.0,"VehicleMileageSanitized":17500,"PayMethodSanitized":"Debit Card","CitySanitized":"Seattle","StateSanitized":"WA","salesperson":"Victor Lee","DeliveryStatusSanitized":"Cancelled"},{"sale_id":92,"SaleDateSanitized":"2027-04-02","PorscheModelSanitized":"911 Turbo S","ModelYearSanitized":2026,"SalesPriceSanitized":249300.0,"VehicleMileageSanitized":900,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Boston","StateSanitized":"MA","salesperson":"Monica Green","DeliveryStatusSanitized":"Awaiting Delivery"},{"sale_id":93,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Cayenne Coupe","ModelYearSanitized":2024,"SalesPriceSanitized":108750.0,"VehicleMileageSanitized":5530,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Phoenix","StateSanitized":"AZ","salesperson":"Gregory Adams","DeliveryStatusSanitized":"Pending Approval"},{"sale_id":94,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"Macan Electric","ModelYearSanitized":2026,"SalesPriceSanitized":92600.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"Financing","CitySanitized":"Chicago","StateSanitized":"IL","salesperson":"Laura West","DeliveryStatusSanitized":"Shipped"},{"sale_id":95,"SaleDateSanitized":"2027-05-12","PorscheModelSanitized":"Taycan Turbo","ModelYearSanitized":2025,"SalesPriceSanitized":164000.0,"VehicleMileageSanitized":0,"PayMethodSanitized":"ACH Payment","CitySanitized":"Dallas","StateSanitized":"TX","salesperson":"Henry King","DeliveryStatusSanitized":"In Transit"},{"sale_id":96,"SaleDateSanitized":"2027-05-27","PorscheModelSanitized":"Panamera 4S","ModelYearSanitized":2024,"SalesPriceSanitized":119000.0,"VehicleMileageSanitized":13400,"PayMethodSanitized":"Credit Card","CitySanitized":"San Francisco","StateSanitized":"CA","salesperson":"Amber Clark","DeliveryStatusSanitized":"Delivered"},{"sale_id":97,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"911 GT3","ModelYearSanitized":2026,"SalesPriceSanitized":232500.0,"VehicleMileageSanitized":1700,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Las Vegas","StateSanitized":"NV","salesperson":"Peter Lane","DeliveryStatusSanitized":"Pending"},{"sale_id":98,"SaleDateSanitized":"2027-06-18","PorscheModelSanitized":"Cayenne E-Hybrid","ModelYearSanitized":2023,"SalesPriceSanitized":96800.0,"VehicleMileageSanitized":14000,"PayMethodSanitized":"Lease","CitySanitized":"Charlotte","StateSanitized":"NC","salesperson":"Grace Morris","DeliveryStatusSanitized":"Delivered"},{"sale_id":99,"SaleDateSanitized":"2027-07-03","PorscheModelSanitized":"Macan T","ModelYearSanitized":2022,"SalesPriceSanitized":74400.0,"VehicleMileageSanitized":20750,"PayMethodSanitized":"Cash","CitySanitized":"Mesa","StateSanitized":"AZ","salesperson":"Kyle Perry","DeliveryStatusSanitized":"Awaiting Pickup"},{"sale_id":100,"SaleDateSanitized":"2027-07-22","PorscheModelSanitized":"Taycan GTS","ModelYearSanitized":2025,"SalesPriceSanitized":148500.0,"VehicleMileageSanitized":5200,"PayMethodSanitized":"Crypto Payment","CitySanitized":"Atlanta","StateSanitized":"GA","salesperson":"Megan Reed","DeliveryStatusSanitized":"Delivered"},{"sale_id":101,"SaleDateSanitized":"2027-08-08","PorscheModelSanitized":"718 Boxster","ModelYearSanitized":2021,"SalesPriceSanitized":71900.0,"VehicleMileageSanitized":29600,"PayMethodSanitized":"Bank Transfer","CitySanitized":"Long Beach","StateSanitized":"CA","salesperson":"Carl Simmons","DeliveryStatusSanitized":"Pending"},{"sale_id":102,"SaleDateSanitized":"INVALID","PorscheModelSanitized":"911 Targa 4","ModelYearSanitized":2024,"SalesPriceSanitized":143250.0,"VehicleMileageSanitized":3100,"PayMethodSanitized":"Financing","CitySanitized":"Oakland","StateSanitized":"CA","salesperson":"Linda Cole","DeliveryStatusSanitized":"In Transit"},{"sale_id":103,"SaleDateSanitized":"2027-09-19","PorscheModelSanitized":"Panamera Turbo","ModelYearSanitized":2020,"SalesPriceSanitized":137500.0,"VehicleMileageSanitized":48000,"PayMethodSanitized":"Wire Transfer","CitySanitized":"Tulsa","StateSanitized":"OK","salesperson":"Martin Brooks","DeliveryStatusSanitized":"Delivered"},{"sale_id":104,"SaleDateSanitized":"2027-09-25","PorscheModelSanitized":"Cayenne Turbo GT","ModelYearSanitized":2025,"SalesPriceSanitized":204800.0,"VehicleMileageSanitized":3300,"PayMethodSanitized":"Credit Card","CitySanitized":"Wichita","StateSanitized":"KS","salesperson":"Diana Long","DeliveryStatusSanitized":"Pending"},{"sale_id":105,"SaleDateSanitized":"2027-10-01","PorscheModelSanitized":"911 Dakar","ModelYearSanitized":2024,"SalesPriceSanitized":271700.0,"VehicleMileageSanitized":1050,"PayMethodSanitized":"Lease","CitySanitized":"New Orleans","StateSanitized":"LA","salesperson":"Steve Ross","DeliveryStatusSanitized":"Delivered"}];
+
+    // Enrich dataset with Porsche Model Line & Sale Period
+    const ENRICHED_DATA = RAW_DATA.map(row => {
+      const m = row.PorscheModelSanitized;
+      let line = 'Outros';
+      if (m.startsWith('911')) line = '911';
+      else if (m.startsWith('Cayenne')) line = 'Cayenne';
+      else if (m.startsWith('Macan')) line = 'Macan';
+      else if (m.startsWith('Taycan')) line = 'Taycan';
+      else if (m.startsWith('Panamera')) line = 'Panamera';
+      else if (m.startsWith('718')) line = '718';
+
+      const salePeriod = row.SaleDateSanitized === 'INVALID'
+        ? 'INVALID'
+        : row.SaleDateSanitized.substring(0, 4);
+
+      // Normalize salesperson title case cleanly
+      const normalizedSalesperson = row.salesperson
+        .split(' ')
+        .map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase())
+        .join(' ');
+
+      return {
+        ...row,
+        line,
+        salePeriod,
+        salespersonClean: normalizedSalesperson
+      };
+    });
+
+    // =========================================================================
+    // 2. STATE & FORMATTING HELPERS
+    // =========================================================================
+    let cityChartMetric = 'units'; // 'units' or 'revenue'
+    let currentPage = 1;
+    const PAGE_SIZE = 15;
+    let chartCitiesInstance = null;
+    let chartPeriodInstance = null;
+
+    const fmtUSD = (val) => '$ ' + Math.round(Number(val || 0)).toLocaleString('pt-BR');
+    const fmtNum = (val) => Number(val || 0).toLocaleString('pt-BR');
+
+    const PAY_LABELS = {
+      'Wire Transfer': 'Wire Transfer (Internacional)',
+      'Credit Card': 'Credit Card',
+      'Financing': 'Financing (Porsche Financial)',
+      'Cash': 'Cash (À Vista)',
+      'Bank Transfer': 'Bank Transfer',
+      'Lease': 'Lease Executivo',
+      'Crypto Payment': 'Crypto Payment',
+      'Debit Card': 'Debit Card',
+      'ACH Payment': 'ACH Payment'
+    };
+
+    const STATUS_META = {
+      'Delivered': { pt: 'Delivered · Entregue', cls: 'bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800' },
+      'In Transit': { pt: 'In Transit · Em Trânsito', cls: 'bg-sky-50 text-sky-800 border-sky-200 dark:bg-sky-950/50 dark:text-sky-300 dark:border-sky-800' },
+      'Shipped': { pt: 'Shipped · Despachado', cls: 'bg-indigo-50 text-indigo-800 border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800' },
+      'Pending': { pt: 'Pending · Pendente', cls: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800' },
+      'Pending Approval': { pt: 'Pending Approval', cls: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800' },
+      'Pending Review': { pt: 'Pending Review', cls: 'bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800' },
+      'Awaiting Delivery': { pt: 'Awaiting Delivery', cls: 'bg-neutral-100 text-neutral-800 border-neutral-300 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700' },
+      'Awaiting Pickup': { pt: 'Awaiting Pickup', cls: 'bg-neutral-100 text-neutral-800 border-neutral-300 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700' },
+      'Awaiting Review': { pt: 'Awaiting Review', cls: 'bg-neutral-100 text-neutral-800 border-neutral-300 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700' },
+      'Cancelled': { pt: 'Cancelled · Cancelado', cls: 'bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800' }
+    };
+
+    function showToast(message) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = message;
+      el.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => el.classList.add('translate-y-20', 'opacity-0'), 3000);
+    }
+
+    function isDarkMode() {
+      return document.documentElement.classList.contains('dark');
+    }
+
+    // =========================================================================
+    // 3. INITIALIZE FILTER OPTIONS (ALL 40 MODELS, 6 LINES, 79 CITIES, YEARS, PAY)
+    // =========================================================================
+    function initFilters() {
+      const selModel = document.getElementById('filter-model');
+      const selYear = document.getElementById('filter-modelyear');
+      const selCity = document.getElementById('filter-city');
+      const selPay = document.getElementById('filter-payment');
+
+      // Lines Optgroup
+      const lines = ['911', 'Cayenne', 'Macan', 'Taycan', 'Panamera', '718'];
+      const ogLines = document.createElement('optgroup');
+      ogLines.label = 'Linhas Completas Porsche';
+      lines.forEach(line => {
+        const count = ENRICHED_DATA.filter(d => d.line === line).length;
+        const opt = document.createElement('option');
+        opt.value = `LINE:${line}`;
+        opt.textContent = `Linha ${line} (${count})`;
+        ogLines.appendChild(opt);
+      });
+      selModel.appendChild(ogLines);
+
+      // Specific 40 Models Optgroup
+      const models = [...new Set(ENRICHED_DATA.map(d => d.PorscheModelSanitized))].sort();
+      const ogModels = document.createElement('optgroup');
+      ogModels.label = `Modelos Específicos (${models.length})`;
+      models.forEach(m => {
+        const opt = document.createElement('option');
+        opt.value = `MODEL:${m}`;
+        opt.textContent = m;
+        ogModels.appendChild(opt);
+      });
+      selModel.appendChild(ogModels);
+
+      // Model Years (2026 down to 2020)
+      const years = [...new Set(ENRICHED_DATA.map(d => d.ModelYearSanitized))].sort((a, b) => b - a);
+      years.forEach(y => {
+        const opt = document.createElement('option');
+        opt.value = String(y);
+        opt.textContent = `Ano-Modelo ${y}`;
+        selYear.appendChild(opt);
+      });
+
+      // Cities (All 79 sorted alphabetically)
+      const cities = [...new Set(ENRICHED_DATA.map(d => d.CitySanitized))].sort();
+      cities.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c;
+        opt.textContent = c;
+        selCity.appendChild(opt);
+      });
+
+      // Payment Methods
+      const pays = [...new Set(ENRICHED_DATA.map(d => d.PayMethodSanitized))].sort();
+      pays.forEach(p => {
+        const opt = document.createElement('option');
+        opt.value = p;
+        opt.textContent = PAY_LABELS[p] || p;
+        selPay.appendChild(opt);
+      });
+    }
+
+    function getFilteredData() {
+      const valModel = document.getElementById('filter-model').value;
+      const valYear = document.getElementById('filter-modelyear').value;
+      const valCity = document.getElementById('filter-city').value;
+      const valPay = document.getElementById('filter-payment').value;
+      const valPeriod = document.getElementById('filter-period').value;
+
+      return ENRICHED_DATA.filter(r => {
+        if (valModel !== 'ALL') {
+          if (valModel.startsWith('LINE:')) {
+            if (r.line !== valModel.replace('LINE:', '')) return false;
+          } else if (valModel.startsWith('MODEL:')) {
+            if (r.PorscheModelSanitized !== valModel.replace('MODEL:', '')) return false;
+          }
+        }
+        if (valYear !== 'ALL' && String(r.ModelYearSanitized) !== valYear) return false;
+        if (valCity !== 'ALL' && r.CitySanitized !== valCity) return false;
+        if (valPay !== 'ALL' && r.PayMethodSanitized !== valPay) return false;
+        if (valPeriod !== 'ALL' && r.salePeriod !== valPeriod) return false;
+        return true;
+      });
+    }
+
+    // =========================================================================
+    // 4. UPDATE KPI STRIP
+    // =========================================================================
+    function renderKPIs(data) {
+      const total = data.length;
+      const rev = data.reduce((sum, r) => sum + r.SalesPriceSanitized, 0);
+      const ticket = total > 0 ? rev / total : 0;
+
+      const deliveredCnt = data.filter(r => r.DeliveryStatusSanitized === 'Delivered').length;
+      const transitCnt = data.filter(r => r.DeliveryStatusSanitized === 'In Transit').length;
+      const pctDel = total > 0 ? Math.round((deliveredCnt / total) * 100) : 0;
+      const pctTr = total > 0 ? Math.round((transitCnt / total) * 100) : 0;
+
+      // Top Model
+      const modelAgg = {};
+      data.forEach(r => {
+        if (!modelAgg[r.PorscheModelSanitized]) modelAgg[r.PorscheModelSanitized] = { units: 0, rev: 0 };
+        modelAgg[r.PorscheModelSanitized].units += 1;
+        modelAgg[r.PorscheModelSanitized].rev += r.SalesPriceSanitized;
+      });
+      const sortedModels = Object.entries(modelAgg).sort((a, b) => b[1].units - a[1].units || b[1].rev - a[1].rev);
+      const topModelName = sortedModels.length ? sortedModels[0][0] : '—';
+      const topModelInfo = sortedModels.length ? sortedModels[0][1] : { units: 0, rev: 0 };
+
+      // Dominant Model Year
+      const yearAgg = {};
+      data.forEach(r => { yearAgg[r.ModelYearSanitized] = (yearAgg[r.ModelYearSanitized] || 0) + 1; });
+      const sortedYears = Object.entries(yearAgg).sort((a, b) => b[1] - a[1]);
+      const domYear = sortedYears.length ? sortedYears[0][0] : '—';
+      const domYearCnt = sortedYears.length ? sortedYears[0][1] : 0;
+      const domYearPct = total > 0 ? ((domYearCnt / total) * 100).toFixed(1).replace('.', ',') : '0,0';
+
+      document.getElementById('kpi-units').textContent = fmtNum(total);
+      document.getElementById('kpi-units-sub').textContent = total > 0
+        ? `${pctDel}% entregues · ${pctTr}% em trânsito`
+        : 'Nenhuma unidade no recorte';
+      document.getElementById('kpi-units-bar').style.width = `${(total / ENRICHED_DATA.length) * 100}%`;
+
+      document.getElementById('kpi-revenue').textContent = fmtUSD(rev);
+      document.getElementById('kpi-ticket-sub').innerHTML = `Ticket Médio: <strong class="text-porsche-graphite dark:text-neutral-200">${fmtUSD(ticket)}</strong> / veículo`;
+
+      document.getElementById('kpi-top-model').textContent = topModelName;
+      document.getElementById('kpi-top-model').title = topModelName;
+      document.getElementById('kpi-top-model-sub').textContent = total > 0
+        ? `${topModelInfo.units} un. · Receita de ${fmtUSD(topModelInfo.rev)}`
+        : 'Sem dados';
+
+      document.getElementById('kpi-dominant-year').textContent = domYear;
+      document.getElementById('kpi-dominant-year-sub').textContent = total > 0
+        ? `${domYearCnt} unidades · ${domYearPct}% de participação`
+        : 'Sem dados';
+
+      document.getElementById('filter-counter-text').textContent = `${total} de ${ENRICHED_DATA.length} registros`;
+      document.getElementById('header-badge-count').textContent = `${total} Operações`;
+    }
+
+    // =========================================================================
+    // 5. SECTION 01: PRINCIPAIS MODELOS VENDIDOS POR CIDADE
+    // =========================================================================
+    function renderSection01Cities(data) {
+      const searchStr = document.getElementById('input-city-search').value.trim().toLowerCase();
+      const selectedCityFilter = document.getElementById('filter-city').value;
+
+      // Aggregate by City
+      const cityMap = {};
+      data.forEach(r => {
+        if (!cityMap[r.CitySanitized]) {
+          cityMap[r.CitySanitized] = {
+            city: r.CitySanitized,
+            state: r.StateSanitized,
+            units: 0,
+            revenue: 0,
+            models: {},
+            lines: {}
+          };
+        }
+        const c = cityMap[r.CitySanitized];
+        c.units += 1;
+        c.revenue += r.SalesPriceSanitized;
+        c.models[r.PorscheModelSanitized] = (c.models[r.PorscheModelSanitized] || 0) + 1;
+        c.lines[r.line] = (c.lines[r.line] || 0) + 1;
+      });
+
+      let cityList = Object.values(cityMap).map(c => {
+        const sortedModels = Object.entries(c.models).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+        const maxModelCnt = sortedModels.length ? sortedModels[0][1] : 0;
+        const sortedLines = Object.entries(c.lines).sort((a, b) => b[1] - a[1]);
+        return {
+          ...c,
+          sortedModels,
+          maxModelCnt,
+          dominantLine: sortedLines.length ? `Linha ${sortedLines[0][0]}` : '—'
+        };
+      });
+
+      // Sort by selected metric
+      if (cityChartMetric === 'revenue') {
+        cityList.sort((a, b) => b.revenue - a.revenue || b.units - a.units);
+      } else {
+        cityList.sort((a, b) => b.units - a.units || b.revenue - a.revenue);
+      }
+
+      // Filter by quick search input
+      const filteredList = searchStr
+        ? cityList.filter(c =>
+            c.city.toLowerCase().includes(searchStr) ||
+            c.state.toLowerCase().includes(searchStr) ||
+            c.sortedModels.some(([m]) => m.toLowerCase().includes(searchStr)) ||
+            c.dominantLine.toLowerCase().includes(searchStr)
+          )
+        : cityList;
+
+      document.getElementById('city-matrix-subtitle').textContent = `${filteredList.length} praça(s) exibida(s) no recorte`;
+
+      // Render Right Matrix Table
+      const tbody = document.getElementById('tbody-city-matrix');
+      tbody.innerHTML = '';
+
+      if (filteredList.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-10 text-center text-porsche-muted">Nenhuma praça ou modelo encontrado para o filtro atual.</td></tr>`;
+      } else {
+        filteredList.forEach(c => {
+          const isSelected = selectedCityFilter === c.city;
+          const modelTags = c.sortedModels.map(([mod, cnt]) => {
+            const isTop = cnt === c.maxModelCnt && c.units > 1;
+            return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-[3px] text-[11px] mr-1 mb-1 ${
+              isTop
+                ? 'bg-porsche-obsidian text-white dark:bg-porsche-red font-semibold'
+                : 'bg-porsche-canvas dark:bg-porsche-obsidian text-porsche-graphite dark:text-neutral-200 border border-porsche-border dark:border-porsche-darkBorder'
+            }">${mod}${cnt > 1 ? ` <span class="opacity-75">(${cnt})</span>` : ''}</span>`;
+          }).join('');
+
+          const tr = document.createElement('tr');
+          tr.className = `cursor-pointer transition-colors ${
+            isSelected
+              ? 'bg-porsche-red/10 dark:bg-porsche-red/20'
+              : 'hover:bg-porsche-canvas/80 dark:hover:bg-porsche-obsidian/60'
+          }`;
+          tr.title = `Clique para filtrar por ${c.city}`;
+          tr.addEventListener('click', () => {
+            const selCity = document.getElementById('filter-city');
+            selCity.value = selCity.value === c.city ? 'ALL' : c.city;
+            refreshAll();
+            showToast(selCity.value === 'ALL' ? 'Filtro de cidade removido.' : `Filtrado por praça: ${c.city} (${c.state})`);
+          });
+
+          tr.innerHTML = `
+            <td class="py-3 px-3.5 align-top">
+              <div class="font-bold text-porsche-graphite dark:text-white">${c.city}</div>
+              <div class="text-[10px] font-semibold text-porsche-muted dark:text-neutral-400">${c.state}</div>
+            </td>
+            <td class="py-3 px-3 align-top text-center font-bold tabular-nums text-porsche-graphite dark:text-white">
+              ${c.units}
+            </td>
+            <td class="py-3 px-3.5 align-top">
+              <div class="flex flex-wrap">${modelTags}</div>
+            </td>
+            <td class="py-3 px-3 align-top whitespace-nowrap">
+              <span class="text-[11px] font-semibold text-porsche-gold">${c.dominantLine}</span>
+            </td>
+            <td class="py-3 px-3.5 align-top text-right font-bold tabular-nums text-porsche-graphite dark:text-white whitespace-nowrap">
+              ${fmtUSD(c.revenue)}
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      // Render Left Interactive Horizontal Bar Chart (Top 12 Cities)
+      const topCities = filteredList.slice(0, 12);
+      const dark = isDarkMode();
+      const textColor = dark ? '#E5E5E7' : '#1D1D1F';
+      const gridColor = dark ? '#27272F' : '#E5E5E7';
+
+      const ctx = document.getElementById('chart-cities').getContext('2d');
+      if (chartCitiesInstance) chartCitiesInstance.destroy();
+
+      chartCitiesInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: topCities.map(c => `${c.city} (${c.state})`),
+          datasets: [{
+            label: cityChartMetric === 'units' ? 'Unidades Vendidas' : 'Receita Total (USD)',
+            data: topCities.map(c => cityChartMetric === 'units' ? c.units : c.revenue),
+            backgroundColor: topCities.map((c, idx) =>
+              c.city === selectedCityFilter || idx === 0
+                ? '#D5001C'
+                : (dark ? '#B59F78' : '#0E0E12')
+            ),
+            borderRadius: 3,
+            barThickness: 16
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (_, elements) => {
+            if (elements.length > 0) {
+              const idx = elements[0].index;
+              const clickedCity = topCities[idx].city;
+              const selCity = document.getElementById('filter-city');
+              selCity.value = selCity.value === clickedCity ? 'ALL' : clickedCity;
+              refreshAll();
+              showToast(selCity.value === 'ALL' ? 'Filtro de cidade removido.' : `Filtrado por praça: ${clickedCity}`);
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              backgroundColor: '#0E0E12',
+              titleFont: { family: 'Plus Jakarta Sans', size: 12, weight: '700' },
+              bodyFont: { family: 'Plus Jakarta Sans', size: 11 },
+              padding: 12,
+              callbacks: {
+                label: (ctx) => {
+                  const c = topCities[ctx.dataIndex];
+                  return cityChartMetric === 'units'
+                    ? ` Volume: ${c.units} unidade(s) · ${fmtUSD(c.revenue)}`
+                    : ` Receita: ${fmtUSD(c.revenue)} · ${c.units} unidade(s)`;
+                },
+                afterLabel: (ctx) => {
+                  const c = topCities[ctx.dataIndex];
+                  const modelsSummary = c.sortedModels.map(([m, q]) => `${m} (${q})`).join(', ');
+                  return ` Modelos: ${modelsSummary}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: {
+                color: textColor,
+                font: { family: 'Plus Jakarta Sans', size: 10 },
+                callback: (val) => cityChartMetric === 'revenue' ? `$${Math.round(val / 1000)}k` : val
+              }
+            },
+            y: {
+              grid: { display: false },
+              ticks: {
+                color: textColor,
+                font: { family: 'Plus Jakarta Sans', size: 11, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    // =========================================================================
+    // 6. SECTION 02: ANO DO MODELO MAIS VENDIDO POR PERÍODO
+    // =========================================================================
+    function renderSection02Period(data) {
+      const selectedPeriod = document.getElementById('filter-period').value;
+      const periods = ['2024', '2025', '2026', '2027', 'INVALID'];
+      const periodDisplay = {
+        '2024': '2024',
+        '2025': '2025',
+        '2026': '2026',
+        '2027': '2027',
+        'INVALID': 'Sem Data'
+      };
+      const modelYears = [2020, 2021, 2022, 2023, 2024, 2025, 2026];
+      const yearColors = {
+        2020: '#C5C5CA',
+        2021: '#8E8E93',
+        2022: '#48484A',
+        2023: '#B59F78',
+        2024: '#D5001C',
+        2025: '#0E0E12',
+        2026: '#2563EB'
+      };
+
+      // Adjust 2025 color in dark mode so it remains clearly visible
+      const dark = isDarkMode();
+      if (dark) yearColors[2025] = '#F3F4F6';
+
+      const datasets = modelYears.map(yr => ({
+        label: `Ano-Modelo ${yr}`,
+        data: periods.map(p => data.filter(r => r.salePeriod === p && r.ModelYearSanitized === yr).length),
+        backgroundColor: yearColors[yr],
+        borderRadius: 2
+      }));
+
+      const textColor = dark ? '#E5E5E7' : '#1D1D1F';
+      const gridColor = dark ? '#27272F' : '#E5E5E7';
+
+      const ctx = document.getElementById('chart-period-modelyear').getContext('2d');
+      if (chartPeriodInstance) chartPeriodInstance.destroy();
+
+      chartPeriodInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: periods.map(p => periodDisplay[p]),
+          datasets
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: {
+              position: 'bottom',
+              labels: {
+                color: textColor,
+                boxWidth: 10,
+                boxHeight: 10,
+                usePointStyle: true,
+                pointStyle: 'rectRounded',
+                font: { family: 'Plus Jakarta Sans', size: 11 }
+              }
+            },
+            tooltip: {
+              backgroundColor: '#0E0E12',
+              padding: 10
+            }
+          },
+          scales: {
+            x: {
+              stacked: true,
+              grid: { display: false },
+              ticks: { color: textColor, font: { family: 'Plus Jakarta Sans', size: 11, weight: '700' } }
+            },
+            y: {
+              stacked: true,
+              beginAtZero: true,
+              grid: { color: gridColor },
+              ticks: { color: textColor, stepSize: 5, font: { family: 'Plus Jakarta Sans', size: 10 } }
+            }
+          }
+        }
+      });
+
+      // Executive Callout Answer
+      const answerEl = document.getElementById('period-executive-answer');
+      const badgesEl = document.getElementById('period-year-badges');
+      badgesEl.innerHTML = '';
+
+      if (data.length === 0) {
+        answerEl.textContent = 'Nenhum registro encontrado para o período e filtros selecionados.';
+      } else {
+        const yTotals = {};
+        data.forEach(r => { yTotals[r.ModelYearSanitized] = (yTotals[r.ModelYearSanitized] || 0) + 1; });
+        const sortedY = Object.entries(yTotals).sort((a, b) => b[1] - a[1]);
+        const [leaderYr, leaderCnt] = sortedY[0];
+        const leaderPct = ((leaderCnt / data.length) * 100).toFixed(1).replace('.', ',');
+        const runnerUpText = sortedY.length > 1
+          ? `, seguido por <strong>${sortedY[1][0]}</strong> (${sortedY[1][1]} un.)`
+          : '';
+
+        const periodContext = selectedPeriod === 'ALL'
+          ? 'No período consolidado'
+          : selectedPeriod === 'INVALID'
+            ? 'Nos registros sem data informada'
+            : `No período de venda de ${selectedPeriod}`;
+
+        answerEl.innerHTML = `${periodContext}, o Ano-Modelo <strong class="text-porsche-red font-bold">${leaderYr}</strong> lidera com <strong class="tabular-nums">${leaderCnt} unidade(s) (${leaderPct}%)</strong>${runnerUpText}.`;
+
+        sortedY.forEach(([yr, cnt], idx) => {
+          const span = document.createElement('span');
+          span.className = `px-2.5 py-1 rounded-[4px] text-[11px] font-bold tabular-nums border ${
+            idx === 0
+              ? 'bg-porsche-red text-white border-porsche-red'
+              : 'bg-white dark:bg-porsche-darkSurface text-porsche-graphite dark:text-neutral-200 border-porsche-border dark:border-porsche-darkBorder'
+          }`;
+          span.textContent = `${yr}: ${cnt} un.`;
+          badgesEl.appendChild(span);
+        });
+      }
+
+      // Render Mini Summary Table by Period
+      const tbody = document.getElementById('tbody-period-summary');
+      tbody.innerHTML = '';
+
+      periods.forEach(p => {
+        const rowsInPeriod = data.filter(r => r.salePeriod === p);
+        const totalP = rowsInPeriod.length;
+        let champText = '—';
+        let shareText = '0%';
+
+        if (totalP > 0) {
+          const cntMap = {};
+          rowsInPeriod.forEach(r => { cntMap[r.ModelYearSanitized] = (cntMap[r.ModelYearSanitized] || 0) + 1; });
+          const sorted = Object.entries(cntMap).sort((a, b) => b[1] - a[1] || Number(b[0]) - Number(a[0]));
+          const maxC = sorted[0][1];
+          const champs = sorted.filter(x => x[1] === maxC).map(x => x[0]);
+          champText = `Modelo ${champs.join(' / ')} (${maxC} un.)`;
+          shareText = `${Math.round((maxC / totalP) * 100)}%`;
+        }
+
+        const isHighlighted = selectedPeriod === p;
+        const tr = document.createElement('tr');
+        tr.className = isHighlighted
+          ? 'bg-porsche-red/10 dark:bg-porsche-red/20 font-semibold'
+          : 'hover:bg-porsche-canvas/60 dark:hover:bg-porsche-obsidian/50';
+
+        tr.innerHTML = `
+          <td class="py-2.5 px-3.5 font-bold text-porsche-graphite dark:text-white">${periodDisplay[p]}</td>
+          <td class="py-2.5 px-3 text-center tabular-nums text-porsche-graphite dark:text-neutral-200">${totalP}</td>
+          <td class="py-2.5 px-3.5 font-semibold text-porsche-graphite dark:text-white">${champText}</td>
+          <td class="py-2.5 px-3.5 text-right font-bold tabular-nums text-porsche-red">${shareText}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    // =========================================================================
+    // 7. SECTION 03: INSIGHTS DE POPULARIDADE & PERFIL DE VENDAS POR CIDADE
+    // =========================================================================
+    function renderSection03Insights(data) {
+      const container = document.getElementById('grid-strategic-insights');
+      container.innerHTML = '';
+
+      if (data.length === 0) {
+        container.innerHTML = `<div class="col-span-4 porsche-card bg-porsche-canvas dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder p-6 text-center text-xs text-porsche-muted">Selecione um recorte válido nos filtros acima para visualizar os insights estratégicos por cidade.</div>`;
+        return;
+      }
+
+      // 1. Praça Líder & Mix Regional
+      const cityGroups = {};
+      data.forEach(r => {
+        if (!cityGroups[r.CitySanitized]) {
+          cityGroups[r.CitySanitized] = { city: r.CitySanitized, state: r.StateSanitized, units: 0, rev: 0, models: [] };
+        }
+        cityGroups[r.CitySanitized].units += 1;
+        cityGroups[r.CitySanitized].rev += r.SalesPriceSanitized;
+        cityGroups[r.CitySanitized].models.push(r.PorscheModelSanitized);
+      });
+      const byVol = Object.values(cityGroups).sort((a, b) => b.units - a.units || b.rev - a.rev);
+      const leaderCity = byVol[0];
+      const secondaryHubs = byVol.slice(1, 5).filter(c => c.units > 1).map(c => `${c.city} (${c.units})`);
+
+      // 2. Hubs de Alto Ticket & Exclusividade
+      const byAvgTicket = Object.values(cityGroups)
+        .map(c => ({ ...c, avg: c.rev / c.units }))
+        .sort((a, b) => b.avg - a.avg);
+      const topTicketCity = byAvgTicket[0];
+      const ultraModels = data
+        .filter(r => r.SalesPriceSanitized >= 200000)
+        .sort((a, b) => b.SalesPriceSanitized - a.SalesPriceSanitized);
+      const ultraCities = [...new Set(ultraModels.map(r => `${r.CitySanitized} (${r.PorscheModelSanitized})`))].slice(0, 3);
+
+      // 3. Adoção de Eletromobilidade por Praça
+      const evData = data.filter(r =>
+        r.line === 'Taycan' ||
+        r.PorscheModelSanitized.includes('Electric') ||
+        r.PorscheModelSanitized.includes('E-Hybrid')
+      );
+      const evShare = ((evData.length / data.length) * 100).toFixed(1).replace('.', ',');
+      const stateEv = {};
+      evData.forEach(r => { stateEv[r.StateSanitized] = (stateEv[r.StateSanitized] || 0) + 1; });
+      const topEvState = Object.entries(stateEv).sort((a, b) => b[1] - a[1])[0];
+      const evHubCities = [...new Set(evData.map(r => r.CitySanitized))].slice(0, 4);
+
+      // 4. Preferência de Pagamento & Giro
+      const payCounts = {};
+      data.forEach(r => { payCounts[r.PayMethodSanitized] = (payCounts[r.PayMethodSanitized] || 0) + 1; });
+      const sortedPay = Object.entries(payCounts).sort((a, b) => b[1] - a[1]);
+      const topPay = sortedPay[0];
+      const highTicketRows = data.filter(r => r.SalesPriceSanitized >= 150000);
+      const wireHighCount = highTicketRows.filter(r => r.PayMethodSanitized === 'Wire Transfer').length;
+      const wireHighPct = highTicketRows.length > 0 ? Math.round((wireHighCount / highTicketRows.length) * 100) : 0;
+
+      const cards = [
+        {
+          num: '01',
+          tag: 'Praça Líder & Mix Regional',
+          border: 'border-t-porsche-red',
+          title: `${leaderCity.city} (${leaderCity.state}) lidera com ${leaderCity.units} venda(s)`,
+          desc: `Mix composto por ${[...new Set(leaderCity.models)].join(', ')} (${fmtUSD(leaderCity.rev)}).${
+            secondaryHubs.length > 0 ? ` Hubs secundários de alto giro: ${secondaryHubs.join(', ')}.` : ''
+          }`
+        },
+        {
+          num: '02',
+          tag: 'Hubs de Alto Ticket & Exclusividade',
+          border: 'border-t-porsche-gold',
+          title: `${topTicketCity.city} registra ticket médio de ${fmtUSD(topTicketCity.avg)}`,
+          desc: ultraCities.length > 0
+            ? `Modelos de ultra-performance (≥ $200k) concentram-se em ${ultraCities.join(', ')}.`
+            : `Nenhuma operação acima de $ 200.000 no recorte filtrado atual.`
+        },
+        {
+          num: '03',
+          tag: 'Adoção de Eletromobilidade por Praça',
+          border: 'border-t-porsche-graphite dark:border-t-neutral-300',
+          title: `${evData.length} veículos eletrificados (${evShare}% do recorte)`,
+          desc: evData.length > 0
+            ? `Taycan, Macan Electric e E-Hybrid lideram no estado ${topEvState[0]} (${topEvState[1]} un.), com destaque em ${evHubCities.join(', ')}.`
+            : `O recorte filtrado atual contempla exclusivamente motorizações a combustão.`
+        },
+        {
+          num: '04',
+          tag: 'Preferência de Pagamento & Giro',
+          border: 'border-t-porsche-red',
+          title: `${topPay[0]} é o método nº 1 (${topPay[1]} transações)`,
+          desc: highTicketRows.length > 0
+            ? `Em veículos acima de $ 150k, Wire Transfer representa ${wireHighPct}% dos fechamentos (${wireHighCount} de ${highTicketRows.length} unidades).`
+            : `Predominância de modalidades estruturadas e cartões corporativos neste recorte.`
+        }
+      ];
+
+      cards.forEach(c => {
+        const el = document.createElement('div');
+        el.className = `porsche-card bg-porsche-canvas/70 dark:bg-porsche-darkSurface border border-porsche-border dark:border-porsche-darkBorder border-t-[3px] ${c.border} p-5 flex flex-col justify-between space-y-4 fade-in`;
+        el.innerHTML = `
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[10px] font-bold uppercase tracking-[0.16em] text-porsche-muted dark:text-neutral-400">
+                ${c.tag}
+              </span>
+              <span class="font-display text-xs font-bold text-porsche-gold">${c.num}</span>
+            </div>
+            <h3 class="text-sm sm:text-base font-bold text-porsche-graphite dark:text-white leading-snug">
+              ${c.title}
+            </h3>
+            <p class="text-xs text-porsche-muted dark:text-neutral-400 leading-relaxed">
+              ${c.desc}
+            </p>
+          </div>
+          <div class="pt-2 border-t border-porsche-border/70 dark:border-porsche-darkBorder flex items-center justify-between text-[10px] font-bold uppercase tracking-[0.14em] text-porsche-graphite dark:text-neutral-300">
+            <span>Porsche Intelligence</span>
+            <span class="text-porsche-red">●</span>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    // =========================================================================
+    // 8. SECTION 04: PAGINATED ANALYTICAL TRANSACTION LEDGER
+    // =========================================================================
+    function renderSection04Ledger(data) {
+      const tbody = document.getElementById('tbody-ledger');
+      const totalItems = data.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / PAGE_SIZE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * PAGE_SIZE;
+      const endIdx = Math.min(startIdx + PAGE_SIZE, totalItems);
+      const pageItems = data.slice(startIdx, endIdx);
+
+      tbody.innerHTML = '';
+
+      if (pageItems.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-10 text-center text-porsche-muted">Nenhuma transação encontrada para os filtros selecionados.</td></tr>`;
+      } else {
+        pageItems.forEach(r => {
+          const st = STATUS_META[r.DeliveryStatusSanitized] || { pt: r.DeliveryStatusSanitized, cls: 'bg-neutral-100 text-neutral-800 border-neutral-200' };
+          const dateCell = r.SaleDateSanitized === 'INVALID'
+            ? `<span class="px-2 py-0.5 rounded-[3px] text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800">Data Não Informada</span>`
+            : `<span class="tabular-nums text-porsche-graphite dark:text-neutral-200">${r.SaleDateSanitized}</span>`;
+
+          const tr = document.createElement('tr');
+          tr.className = 'hover:bg-porsche-canvas/70 dark:hover:bg-porsche-obsidian/60 transition-colors';
+          tr.innerHTML = `
+            <td class="py-3 px-4 font-mono text-[11px] text-porsche-muted dark:text-neutral-400">#${String(r.sale_id).padStart(3, '0')}</td>
+            <td class="py-3 px-4">${dateCell}</td>
+            <td class="py-3 px-4 font-bold text-porsche-graphite dark:text-white">${r.PorscheModelSanitized}</td>
+            <td class="py-3 px-4 text-center font-semibold tabular-nums text-porsche-graphite dark:text-neutral-200">${r.ModelYearSanitized}</td>
+            <td class="py-3 px-4 text-porsche-graphite dark:text-neutral-200">${r.CitySanitized}, <span class="text-porsche-muted dark:text-neutral-400 font-semibold">${r.StateSanitized}</span></td>
+            <td class="py-3 px-4 text-porsche-muted dark:text-neutral-300">${r.PayMethodSanitized}</td>
+            <td class="py-3 px-4 text-right tabular-nums text-porsche-muted dark:text-neutral-300">${fmtNum(r.VehicleMileageSanitized)} mi</td>
+            <td class="py-3 px-4 text-right font-bold tabular-nums text-porsche-graphite dark:text-white">${fmtUSD(r.SalesPriceSanitized)}</td>
+            <td class="py-3 px-4 text-porsche-graphite dark:text-neutral-300">${r.salespersonClean}</td>
+            <td class="py-3 px-4">
+              <span class="inline-block px-2.5 py-0.5 text-[10px] font-semibold rounded-[3px] border ${st.cls}">
+                ${st.pt}
+              </span>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+      }
+
+      document.getElementById('pagination-info').textContent = totalItems === 0
+        ? 'Exibindo 0 registros'
+        : `Exibindo ${startIdx + 1}–${endIdx} de ${totalItems} registros`;
+      document.getElementById('page-indicator').textContent = `Página ${currentPage} de ${totalPages}`;
+      document.getElementById('btn-prev-page').disabled = currentPage <= 1;
+      document.getElementById('btn-next-page').disabled = currentPage >= totalPages;
+    }
+
+    // =========================================================================
+    // 9. MASTER ORCHESTRATION & EVENT LISTENERS
+    // =========================================================================
+    function refreshAll() {
+      const filtered = getFilteredData();
+      renderKPIs(filtered);
+      renderSection01Cities(filtered);
+      renderSection02Period(filtered);
+      renderSection03Insights(filtered);
+      renderSection04Ledger(filtered);
+    }
+
+    function exportFilteredCSV() {
+      const filtered = getFilteredData();
+      if (filtered.length === 0) {
+        showToast('Nenhum registro filtrado para exportação.');
+        return;
+      }
+      const cols = ['sale_id', 'SaleDateSanitized', 'PorscheModelSanitized', 'ModelYearSanitized', 'SalesPriceSanitized', 'VehicleMileageSanitized', 'PayMethodSanitized', 'CitySanitized', 'StateSanitized', 'salespersonClean', 'DeliveryStatusSanitized'];
+      const lines = [cols.join(',')];
+      filtered.forEach(r => {
+        lines.push(cols.map(c => `"${String(r[c]).replace(/"/g, '""')}"`).join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = `porsche_brasil_sales_intelligence_${filtered.length}_reg.csv`;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+      showToast(`CSV exportado com ${filtered.length} operação(ões).`);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initFilters();
+      refreshAll();
+
+      // Filter listeners
+      ['filter-model', 'filter-modelyear', 'filter-city', 'filter-payment', 'filter-period'].forEach(id => {
+        document.getElementById(id).addEventListener('change', () => {
+          currentPage = 1;
+          refreshAll();
+        });
+      });
+
+      // Reset filters
+      document.getElementById('btn-reset-filters').addEventListener('click', () => {
+        document.getElementById('filter-model').value = 'ALL';
+        document.getElementById('filter-modelyear').value = 'ALL';
+        document.getElementById('filter-city').value = 'ALL';
+        document.getElementById('filter-payment').value = 'ALL';
+        document.getElementById('filter-period').value = 'ALL';
+        document.getElementById('input-city-search').value = '';
+        currentPage = 1;
+        refreshAll();
+        showToast('Filtros redefinidos para a base completa.');
+      });
+
+      // City quick search
+      document.getElementById('input-city-search').addEventListener('input', () => {
+        renderSection01Cities(getFilteredData());
+      });
+
+      // City chart metric toggles (Unidades vs Receita USD)
+      const btnUnits = document.getElementById('btn-metric-units');
+      const btnRev = document.getElementById('btn-metric-revenue');
+      btnUnits.addEventListener('click', () => {
+        cityChartMetric = 'units';
+        btnUnits.className = 'px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-[3px] bg-porsche-obsidian text-white dark:bg-porsche-red transition-colors';
+        btnRev.className = 'px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-[3px] text-porsche-muted hover:text-porsche-graphite dark:hover:text-white transition-colors';
+        renderSection01Cities(getFilteredData());
+      });
+      btnRev.addEventListener('click', () => {
+        cityChartMetric = 'revenue';
+        btnRev.className = 'px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-[3px] bg-porsche-obsidian text-white dark:bg-porsche-red transition-colors';
+        btnUnits.className = 'px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider rounded-[3px] text-porsche-muted hover:text-porsche-graphite dark:hover:text-white transition-colors';
+        renderSection01Cities(getFilteredData());
+      });
+
+      // Theme Switcher (Editorial Light <-> Showroom Night)
+      document.getElementById('btn-theme-toggle').addEventListener('click', () => {
+        const html = document.documentElement;
+        html.classList.toggle('dark');
+        const dark = html.classList.contains('dark');
+        document.getElementById('icon-moon').classList.toggle('hidden', dark);
+        document.getElementById('icon-sun').classList.toggle('hidden', !dark);
+        document.getElementById('theme-label').textContent = dark ? 'Editorial Claro' : 'Showroom Noturno';
+        refreshAll();
+        showToast(dark ? 'Tema Showroom Noturno ativado.' : 'Tema Editorial Claro ativado.');
+      });
+
+      // Collapsible Ledger Toggle
+      let ledgerExpanded = true;
+      document.getElementById('btn-toggle-ledger').addEventListener('click', () => {
+        ledgerExpanded = !ledgerExpanded;
+        document.getElementById('ledger-wrapper').classList.toggle('hidden', !ledgerExpanded);
+        document.getElementById('toggle-ledger-label').textContent = ledgerExpanded ? 'Recolher Tabela' : 'Expandir Tabela';
+        document.getElementById('toggle-ledger-icon').style.transform = ledgerExpanded ? 'rotate(0deg)' : 'rotate(180deg)';
+      });
+
+      // Pagination buttons
+      document.getElementById('btn-prev-page').addEventListener('click', () => {
+        if (currentPage > 1) {
+          currentPage--;
+          renderSection04Ledger(getFilteredData());
+        }
+      });
+      document.getElementById('btn-next-page').addEventListener('click', () => {
+        const totalPages = Math.ceil(getFilteredData().length / PAGE_SIZE);
+        if (currentPage < totalPages) {
+          currentPage++;
+          renderSection04Ledger(getFilteredData());
+        }
+      });
+
+      // Export CSV
+      document.getElementById('btn-export-csv').addEventListener('click', exportFilteredCSV);
+    });
+  </script>
+</body>
+</html>
